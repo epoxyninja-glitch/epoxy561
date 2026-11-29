@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://epoxy561.com/sitemap.xml
