@@ -180,26 +180,34 @@
     .navcall:hover { background: var(--copper-text); color: #fff !important; }
 
     .hero {
-      position: relative;
-      min-height: 100svh;
-      display: flex;
-      align-items: flex-end;
-      isolation: isolate;
+      background: var(--bg);
+      padding: 0;
     }
-    .hero img {
-      position: absolute; inset: 0;
-      width: 100%; height: 100%;
+    .hero-photo {
+      width: 100%;
+      height: 70svh;
+      min-height: 22rem;
+      max-height: 40rem;
+      overflow: hidden;
+      background: var(--bg);
+    }
+    .hero-photo img {
+      width: 100%;
+      height: 100%;
       object-fit: cover;
       object-position: center 72%;
-      z-index: -2;
     }
-    .hero::after {
-      content: "";
-      position: absolute; inset: 0; z-index: -1;
-      background:
-        linear-gradient(180deg, rgba(11,10,9,0.15) 0%, rgba(11,10,9,0.15) 40%, rgba(11,10,9,0.82) 78%, var(--bg) 100%);
+    @media (min-width: 900px) {
+      .hero-photo {
+        height: 78vh;
+        max-height: 46rem;
+      }
     }
-    .hero-copy { width: min(var(--max), calc(100% - 2rem)); margin: 0 auto 4.5rem; }
+    .hero-copy {
+      width: min(var(--max), calc(100% - 2rem));
+      margin: 0 auto;
+      padding: 2rem 0 3.5rem;
+    }
     .eyebrow {
       font-family: var(--mono);
       font-size: 0.72rem;
@@ -208,18 +216,6 @@
       color: var(--copper-text);
       opacity: 1;
       margin: 0 0 0.8rem;
-    }
-    .hero .eyebrow {
-      color: var(--copper-text);
-      opacity: 1;
-      text-shadow:
-        -1px 0 0 rgba(11, 10, 9, 0.9),
-         1px 0 0 rgba(11, 10, 9, 0.9),
-         0 -1px 0 rgba(11, 10, 9, 0.9),
-         0  1px 0 rgba(11, 10, 9, 0.9),
-         0 1px 2px rgba(11, 10, 9, 0.95),
-         0 2px 10px rgba(11, 10, 9, 0.9),
-         0 0 18px rgba(11, 10, 9, 0.75);
     }
     .hero h1 {
       font-family: var(--display);
@@ -230,7 +226,9 @@
       letter-spacing: -0.05em;
       margin: 0 0 0.75rem;
       max-width: 11.5ch;
+      color: var(--copper-text);
     }
+    .hero .lede { color: var(--white); }
     .byline {
       font-family: var(--mono);
       font-size: 0.78rem;
@@ -240,6 +238,7 @@
       margin: 0 0 0.35rem;
     }
     .byline + .byline { margin: 0 0 1.4rem; }
+    .hero .byline + .byline { color: var(--white); }
     .lede {
       max-width: 38ch;
       color: var(--pearl-dim);
@@ -390,6 +389,8 @@
       margin-top: 0.25rem;
     }
 
+    .herald-intro { margin-bottom: 1.5rem; }
+    .herald-intro h2 { margin: 0; }
     .herald-grid {
       display: grid; gap: 2rem;
     }
@@ -500,7 +501,7 @@
     .flash { color: var(--blue-text); }
     @media (max-width: 700px) {
       .navlinks a.hide-sm { display: none; }
-      .hero img { object-position: center 84%; }
+      .hero-photo img { object-position: center 84%; }
     }
     @media (max-width: 899px) {
       .navlinks a.hide-sm { display: none; }
@@ -526,10 +527,12 @@
 
   <main id="main">
     <section class="hero" id="top" aria-label="Introduction">
-      <img src="img/hero-pour.jpg" width="1080" height="1805" alt="A glossy blue metallic epoxy floor in a commercial break room at Sailfish Marina, Palm Beach Shores, still from job footage. Light fixtures reflect in the cured surface.">
+      <div class="hero-photo">
+        <img src="img/hero-pour.jpg" width="1080" height="1805" alt="A glossy blue metallic epoxy floor in a commercial break room at Sailfish Marina, Palm Beach Shores, still from job footage. Light fixtures reflect in the cured surface.">
+      </div>
       <div class="hero-copy">
         <p class="eyebrow">South Florida · Commercial first</p>
-        <h1>Every floor is plated <span class="flash">once</span>.</h1>
+        <h1>Every floor is poured <span class="flash">once</span>.</h1>
         <p class="byline">Justin Keith Quintana · South Florida</p>
         <p class="byline">As featured in The Miami Herald, 2007.</p>
         <p class="lede">Epoxy floors for shops, rooms, and workspaces. Prep is the work. The pour is what you see. A site visit sets the number.</p>
@@ -624,6 +627,10 @@
     </section>
 
     <section id="herald">
+      <div class="wrap herald-intro">
+        <p class="eyebrow">On the record, 2007</p>
+        <h2>The Miami Herald, 2007</h2>
+      </div>
       <div class="wrap herald-grid">
         <figure>
           <img src="img/herald-clipping.jpg" width="726" height="770" alt="Photograph of the printed Miami Herald clipping, Florida Find, Sunday May 20, 2007, page 3H, titled Floors to order, featuring Justin Keith Quintana and Joseph Stabile of Gourmet Floors.">
@@ -633,7 +640,6 @@
           </figcaption>
         </figure>
         <div>
-          <p class="eyebrow">On the record, 2007</p>
           <h2>The line still holds.</h2>
           <blockquote>
             <p>“I do it like a chef — for the specific needs of the client. I never do the same floor twice.”</p>
