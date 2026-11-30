@@ -12,12 +12,14 @@
   <meta property="og:title" content="Epoxy561 — Commercial epoxy floors in South Florida">
   <meta property="og:description" content="“I never do the same floor twice.” The Miami Herald, May 20, 2007. Call or text 561-201-5531.">
   <meta property="og:image" content="https://epoxy561.com/img/og.jpg">
-  <meta property="og:image:alt" content="A glossy blue metallic epoxy floor in a commercial break room at Sailfish Marina, Palm Beach Shores, photographed from job footage.">
+  <meta property="og:image:alt" content="Epoxy561 logo: EPOXY 561 in glossy copper, white, and blue bands.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Epoxy561 — Commercial epoxy floors in South Florida">
   <meta name="twitter:description" content="“I never do the same floor twice.” The Miami Herald, May 20, 2007. Call or text 561-201-5531.">
   <meta name="twitter:image" content="https://epoxy561.com/img/og.jpg">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="icon-512.png" type="image/png" sizes="512x512">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="preload" as="image" href="img/hero-pour.jpg">
   <link rel="stylesheet" href="fonts.css">
   <script type="application/ld+json">
@@ -48,14 +50,18 @@
       --bg: #0b0a09;
       --bg-2: #141210;
       --bg-3: #1c1a17;
-      --pearl: #f3eee6;
-      --pearl-dim: #c9c2b6;
-      --muted: #8e877c;
-      --copper: #c4895c;
-      --copper-deep: #8a5e3c;
-      --line: rgba(243, 238, 230, 0.12);
+      --white: #D8D7D8;
+      --white-dim: #AFAEAF;
+      --muted: #908F90;
+      --copper: #A9512E;
+      --copper-text: #B66B4D;
+      --blue: #01387D;
+      --blue-text: #5A7EAA;
+      --line: rgba(216, 215, 216, 0.14);
+      --pearl: #D8D7D8;
+      --pearl-dim: #AFAEAF;
       --max: 70rem;
-      --serif: "Newsreader", "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif;
+      --display: "Bricolage Grotesque", "Arial Black", system-ui, sans-serif;
       --sans: "IBM Plex Sans", "Source Sans 3", ui-sans-serif, system-ui, sans-serif;
       --mono: "IBM Plex Mono", "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace;
     }
@@ -65,7 +71,7 @@
       html { scroll-behavior: auto; }
       * { transition: none !important; animation: none !important; }
     }
-    html, body { margin: 0; background: var(--bg); color: var(--pearl); }
+    html, body { margin: 0; background: var(--bg); color: var(--white); }
     body {
       font-family: var(--sans);
       font-size: 1.0625rem;
@@ -74,15 +80,17 @@
       text-rendering: optimizeLegibility;
     }
     img, video { max-width: 100%; height: auto; display: block; }
-    a { color: var(--copper); }
-    a:hover { color: var(--pearl); }
+    a { color: var(--white); }
+    a:hover { color: var(--white-dim); }
+    a[href^="tel"]:not(.btn):not(.navcall), a[href^="sms"]:not(.btn):not(.navcall) { color: var(--copper-text); }
+    a[href^="tel"]:not(.btn):not(.navcall):hover, a[href^="sms"]:not(.btn):not(.navcall):hover { color: var(--white); }
     :focus-visible {
       outline: 2px solid var(--copper);
       outline-offset: 3px;
     }
     .skip {
       position: absolute; left: 1rem; top: -4rem;
-      background: var(--copper); color: #0b0a09;
+      background: var(--copper); color: #fff;
       padding: 0.6rem 1rem; z-index: 20; font-weight: 500;
     }
     .skip:focus { top: 1rem; }
@@ -96,18 +104,24 @@
       border-bottom: 1px solid var(--line);
     }
     .nav {
-      display: flex; align-items: center; gap: 1rem;
-      min-height: 3.5rem;
+      display: flex; align-items: center; gap: 0.75rem 1rem;
+      min-height: 4rem;
     }
     .brand {
-      font-family: var(--serif);
-      font-weight: 600;
-      font-size: 1.15rem;
-      letter-spacing: 0.04em;
-      color: var(--pearl);
+      display: flex;
+      align-items: center;
+      flex: 0 0 auto;
+      line-height: 0;
       text-decoration: none;
     }
-    .brand:hover { color: var(--copper); }
+    .brand-logo {
+      display: block;
+      height: 44px;
+      width: auto;
+    }
+    @media (min-width: 701px) {
+      .brand-logo { height: 52px; }
+    }
     .navlinks {
       display: flex; flex-wrap: wrap; gap: 0.2rem 1rem;
       margin-left: auto; align-items: center;
@@ -117,13 +131,13 @@
     .navlinks a { color: var(--pearl-dim); text-decoration: none; }
     .navlinks a:hover { color: var(--pearl); }
     .navcall {
-      color: var(--bg) !important;
+      color: #fff !important;
       background: var(--copper);
       padding: 0.45rem 0.75rem;
       text-decoration: none !important;
       font-weight: 500;
     }
-    .navcall:hover { background: var(--pearl); color: var(--bg) !important; }
+    .navcall:hover { background: var(--copper-text); color: #fff !important; }
 
     .hero {
       position: relative;
@@ -151,25 +165,41 @@
       font-size: 0.72rem;
       letter-spacing: 0.16em;
       text-transform: uppercase;
-      color: var(--copper);
+      color: var(--copper-text);
+      opacity: 1;
       margin: 0 0 0.8rem;
     }
+    .hero .eyebrow {
+      color: var(--copper-text);
+      opacity: 1;
+      text-shadow:
+        -1px 0 0 rgba(11, 10, 9, 0.9),
+         1px 0 0 rgba(11, 10, 9, 0.9),
+         0 -1px 0 rgba(11, 10, 9, 0.9),
+         0  1px 0 rgba(11, 10, 9, 0.9),
+         0 1px 2px rgba(11, 10, 9, 0.95),
+         0 2px 10px rgba(11, 10, 9, 0.9),
+         0 0 18px rgba(11, 10, 9, 0.75);
+    }
     .hero h1 {
-      font-family: var(--serif);
-      font-weight: 400;
-      font-style: italic;
-      font-size: clamp(2.1rem, 6.4vw, 4.4rem);
-      line-height: 1.08;
+      font-family: var(--display);
+      font-weight: 800;
+      font-style: normal;
+      font-size: clamp(2.7rem, 12.2vw, 5.2rem);
+      line-height: 0.96;
+      letter-spacing: -0.05em;
       margin: 0 0 0.75rem;
-      max-width: 18ch;
+      max-width: 11.5ch;
     }
     .byline {
       font-family: var(--mono);
       font-size: 0.78rem;
       letter-spacing: 0.04em;
-      color: var(--pearl-dim);
-      margin: 0 0 1.4rem;
+      color: var(--white-dim);
+      opacity: 1;
+      margin: 0 0 0.35rem;
     }
+    .byline + .byline { margin: 0 0 1.4rem; }
     .lede {
       max-width: 38ch;
       color: var(--pearl-dim);
@@ -183,19 +213,21 @@
       letter-spacing: 0.08em; text-transform: uppercase;
       text-decoration: none; border: 1px solid transparent; cursor: pointer;
     }
-    .btn-copper { background: var(--copper); color: #0b0a09; }
-    .btn-copper:hover { background: var(--pearl); color: #0b0a09; }
-    .btn-ghost { background: transparent; color: var(--pearl); border-color: var(--line); }
-    .btn-ghost:hover { border-color: var(--pearl); color: var(--pearl); }
+    .btn-copper { background: var(--copper); color: #fff; }
+    .btn-copper:hover { background: var(--copper-text); color: #fff; }
+    .btn-ghost { background: transparent; color: var(--copper-text); border-color: var(--copper); }
+    .btn-ghost:hover { border-color: var(--white); color: var(--white); }
     button.btn { font: inherit; color: inherit; }
 
     section { padding: clamp(3.5rem, 8vw, 6.5rem) 0; }
     section + section { border-top: 1px solid var(--line); }
     h2 {
-      font-family: var(--serif);
-      font-weight: 500;
+      font-family: var(--display);
+      font-weight: 800;
+      font-style: normal;
       font-size: clamp(1.8rem, 3.4vw, 2.6rem);
-      line-height: 1.15;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
       margin: 0 0 0.6rem;
     }
     .intro {
@@ -260,28 +292,32 @@
     .step {
       background: var(--bg-2);
       padding: 1.15rem 1.1rem 1.25rem;
-      border-top: 2px solid var(--copper);
+      border-top: 2px solid var(--line);
     }
     .step .n {
       font-family: var(--mono);
       font-size: 0.68rem;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: var(--copper);
+      color: var(--copper-text);
     }
     .step h3 {
-      font-family: var(--serif);
+      font-family: var(--display);
       font-size: 1.45rem;
-      font-weight: 500;
+      font-weight: 800;
+      font-style: normal;
+      letter-spacing: -0.03em;
       margin: 0.35rem 0 0.5rem;
     }
     .step p { margin: 0; color: var(--pearl-dim); font-size: 0.95rem; }
     .pull {
       margin: 2.2rem 0 0;
-      font-family: var(--serif);
-      font-style: italic;
+      font-family: var(--display);
+      font-weight: 700;
+      font-style: normal;
       font-size: clamp(1.25rem, 2.4vw, 1.7rem);
-      line-height: 1.35;
+      line-height: 1.25;
+      letter-spacing: -0.025em;
       max-width: 36ch;
       color: var(--pearl);
     }
@@ -299,8 +335,11 @@
       margin: 0;
       padding: 1rem 0;
       border-top: 1px solid var(--line);
-      font-family: var(--serif);
+      font-family: var(--display);
+      font-weight: 800;
+      font-style: normal;
       font-size: 1.25rem;
+      letter-spacing: -0.03em;
     }
     .types { padding: 0; margin: 0 0 1.5rem; }
     .types span {
@@ -323,10 +362,12 @@
       border: 0;
     }
     blockquote p {
-      font-family: var(--serif);
-      font-style: italic;
+      font-family: var(--display);
+      font-weight: 700;
+      font-style: normal;
       font-size: clamp(1.2rem, 2.2vw, 1.55rem);
-      line-height: 1.3;
+      line-height: 1.25;
+      letter-spacing: -0.025em;
       margin: 0 0 0.45rem;
     }
     blockquote footer {
@@ -353,14 +394,14 @@
       font-size: 0.72rem;
       letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: var(--copper);
+      color: var(--copper-text);
       margin-bottom: 0.45rem;
     }
     input[type="range"] {
       width: 100%;
       accent-color: var(--copper);
     }
-    .sq { font-family: var(--serif); font-size: 2rem; margin: 0.2rem 0 0; }
+    .sq { font-family: var(--display); font-weight: 800; font-style: normal; font-size: 2rem; letter-spacing: -0.04em; margin: 0.2rem 0 0; }
     .kinds { display: flex; flex-wrap: wrap; gap: 0.5rem; }
     .kinds label, .checks label {
       display: inline-flex; align-items: center; gap: 0.4rem;
@@ -379,24 +420,29 @@
       border-top: 1px solid var(--line);
     }
     .result h3 {
-      font-family: var(--serif);
-      font-weight: 500;
+      font-family: var(--display);
+      font-weight: 800;
+      font-style: normal;
       font-size: 1.5rem;
+      letter-spacing: -0.03em;
       margin: 0 0 0.4rem;
     }
     .result p { margin: 0 0 0.7rem; color: var(--pearl-dim); }
-    .class-name { color: var(--copper); }
+    .class-name { color: var(--white); }
 
     .contact-block { text-align: left; }
     .phone-xl {
-      font-family: var(--serif);
+      font-family: var(--display);
+      font-weight: 800;
+      font-style: normal;
       font-size: clamp(1.8rem, 5vw, 3rem);
+      letter-spacing: -0.04em;
       text-decoration: none;
-      color: var(--pearl);
+      color: var(--copper-text);
       display: inline-block;
       margin: 0.4rem 0 1rem;
     }
-    .phone-xl:hover { color: var(--copper); }
+    .phone-xl:hover { color: var(--white); }
 
     footer.site {
       border-top: 1px solid var(--line);
@@ -404,13 +450,19 @@
       color: var(--muted);
       font-size: 0.92rem;
     }
-    footer.site .wrap { display: flex; flex-wrap: wrap; gap: 0.6rem 1.5rem; justify-content: space-between; }
-    footer.site a { color: var(--pearl-dim); text-decoration: none; }
-    footer.site a:hover { color: var(--copper); }
+    footer.site .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem 1.5rem; justify-content: space-between; }
+    footer.site a { color: var(--white-dim); text-decoration: none; }
+    footer.site a[href^="tel"], footer.site a[href^="sms"] { color: var(--copper-text); }
+    footer.site a:hover { color: var(--white); }
+    .footer-brand { display: block; line-height: 0; }
+    .footer-brand .brand-logo { height: 36px; width: auto; }
 
+    .flash { color: var(--blue-text); }
     @media (max-width: 700px) {
       .navlinks a.hide-sm { display: none; }
       .hero img { object-position: center 84%; }
+      .nav { min-height: 3.65rem; gap: 0.55rem 0.7rem; }
+      .navlinks { gap: 0.2rem 0.65rem; }
     }
   </style>
 </head>
@@ -418,12 +470,14 @@
   <a class="skip" href="#main">Skip to content</a>
   <header class="site">
     <div class="wrap nav">
-      <a class="brand" href="#top">Epoxy561</a>
+      <a class="brand" href="#top">
+          <img class="brand-logo" src="img/logo-header-2x.png" srcset="img/logo-header.webp 259w, img/logo-header-2x.webp 518w" sizes="(max-width: 700px) 204px, 241px" width="259" height="56" alt="Epoxy561">
+        </a>
       <nav class="navlinks" aria-label="Primary">
         <a class="hide-sm" href="#work">Work</a>
         <a class="hide-sm" href="#method">Method</a>
         <a class="hide-sm" href="#herald">Herald</a>
-        <a href="#estimate">Estimate</a>
+        <a class="hide-sm" href="#estimate">Estimate</a>
         <a class="navcall" href="tel:+15612015531">561-201-5531</a>
       </nav>
     </div>
@@ -434,8 +488,9 @@
       <img src="img/hero-pour.jpg" width="1080" height="1805" alt="A glossy blue metallic epoxy floor in a commercial break room at Sailfish Marina, Palm Beach Shores, still from job footage. Light fixtures reflect in the cured surface.">
       <div class="hero-copy">
         <p class="eyebrow">South Florida · Commercial first</p>
-        <h1>Every floor is plated once.</h1>
+        <h1>Every floor is plated <span class="flash">once</span>.</h1>
         <p class="byline">Justin Keith Quintana · South Florida</p>
+        <p class="byline">As featured in The Miami Herald, 2007.</p>
         <p class="lede">Epoxy floors for shops, rooms, and workspaces. Prep is the work. The pour is what you see. A site visit sets the number.</p>
         <div class="cta">
           <a class="btn btn-copper" href="tel:+15612015531">Call 561-201-5531</a>
@@ -610,6 +665,9 @@
 
   <footer class="site">
     <div class="wrap">
+      <a class="footer-brand brand" href="#top">
+        <img class="brand-logo" src="img/logo-header-2x.png" srcset="img/logo-header.webp 259w, img/logo-header-2x.webp 518w" sizes="160px" width="259" height="56" alt="Epoxy561">
+      </a>
       <div>A Ring Man Marketing property.</div>
       <div><a href="tel:+15612015531">561-201-5531</a> · <a href="sms:+15612015531?&amp;body=FLOOR">Text FLOOR</a></div>
     </div>
