@@ -1,17 +1,19 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="midnight-vein">
 <head>
+  <!-- STAGE v3 2026-12-02 (v2 + performance tune). LOCAL ONLY. Not committed, not pushed. Needs JKQ "go". -->
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Epoxy561 — Commercial epoxy floors in South Florida</title>
   <meta name="description" content="Epoxy floors for South Florida shops, rooms, and workspaces. “I never do the same floor twice.” — Justin Keith Quintana, The Miami Herald, May 20, 2007. Call or text 786-298-0758. A site visit sets the number.">
   <link rel="canonical" href="https://epoxy561.com/">
-  <meta name="theme-color" content="#0b0a09">
+  <meta name="theme-color" content="#0E0F11">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://epoxy561.com/">
   <meta property="og:title" content="Epoxy561 — Commercial epoxy floors in South Florida">
   <meta property="og:description" content="“I never do the same floor twice.” The Miami Herald, May 20, 2007. Call or text 786-298-0758.">
   <meta property="og:image" content="https://epoxy561.com/img/og-midnight-vein.jpg">
+  <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Epoxy561 lockup in copper on near-black, beside a black and gold metallic epoxy floor. Every Floor is Poured to Be a Forever Floor">
@@ -23,9 +25,11 @@
   <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
   <link rel="icon" href="icon-512.png" type="image/png" sizes="512x512">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="preload" as="image" href="img/hero-pour.jpg">
-  <link rel="stylesheet" href="fonts.css">
-  <script type="application/ld+json">
+  <link rel="preload" as="font" type="font/woff2" href="fonts/Syne-ExtraBold.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="fonts/Outfit-Regular.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="fonts/Outfit-SemiBold.woff2" crossorigin>
+  <link rel="preload" as="image" type="image/avif" fetchpriority="high" imagesrcset="img/w/wall-03-flake-400.avif 400w, img/w/wall-03-flake-800.avif 800w, img/w/wall-03-flake-1600.avif 1600w" imagesizes="(min-width: 900px) 580px, calc(100vw - 2rem)">
+    <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
@@ -48,475 +52,14 @@
     }
   }
   </script>
-  <style>
-    :root {
-      --bg: #0b0a09;
-      --bg-2: #141210;
-      --bg-3: #1c1a17;
-      --white: #D8D7D8;
-      --white-dim: #AFAEAF;
-      --muted: #908F90;
-      --copper: #A9512E;
-      --copper-text: #B66B4D;
-      --blue: #01387D;
-      --blue-text: #5A7EAA;
-      --line: rgba(216, 215, 216, 0.14);
-      --pearl: #D8D7D8;
-      --pearl-dim: #AFAEAF;
-      --max: 70rem;
-      --display: "Bricolage Grotesque", "Arial Black", system-ui, sans-serif;
-      --sans: "IBM Plex Sans", "Source Sans 3", ui-sans-serif, system-ui, sans-serif;
-      --mono: "IBM Plex Mono", "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace;
-    }
-    *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      * { transition: none !important; animation: none !important; }
-    }
-    html, body { margin: 0; background: var(--bg); color: var(--white); }
-    body {
-      font-family: var(--sans);
-      font-size: 1.0625rem;
-      line-height: 1.55;
-      -webkit-font-smoothing: antialiased;
-      text-rendering: optimizeLegibility;
-    }
-    img, video { max-width: 100%; height: auto; display: block; }
-    a { color: var(--white); }
-    a:hover { color: var(--white-dim); }
-    a[href^="tel"]:not(.btn):not(.navcall), a[href^="sms"]:not(.btn):not(.navcall) { color: var(--copper-text); }
-    a[href^="tel"]:not(.btn):not(.navcall):hover, a[href^="sms"]:not(.btn):not(.navcall):hover { color: var(--white); }
-    :focus-visible {
-      outline: 2px solid var(--copper);
-      outline-offset: 3px;
-    }
-    .skip {
-      position: absolute; left: 1rem; top: -4rem;
-      background: var(--copper); color: #fff;
-      padding: 0.6rem 1rem; z-index: 20; font-weight: 500;
-    }
-    .skip:focus { top: 1rem; }
-    .wrap { width: min(var(--max), calc(100% - 2rem)); margin-inline: auto; }
-    .wrap-narrow { width: min(42rem, calc(100% - 2rem)); margin-inline: auto; }
-
-    header.site {
-      position: sticky; top: 0; z-index: 10;
-      background: rgba(11, 10, 9, 0.88);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--line);
-    }
-    .nav {
-      display: flex; align-items: center; gap: 0.75rem 1rem;
-      min-height: 4rem;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      flex: 0 0 auto;
-      line-height: 0;
-      text-decoration: none;
-    }
-    header.site .brand-logo {
-      display: block;
-      width: 100%;
-      height: auto;
-    }
-    /* Phone and tablet: logo on its own full-width row, call button in a slim bar under it. */
-    @media (max-width: 899px) {
-      header.site .nav {
-        flex-direction: column;
-        align-items: stretch;
-        justify-content: center;
-        gap: 0.55rem;
-        min-height: 0;
-        padding: 0.7rem 0 0.6rem;
-      }
-      header.site .brand {
-        width: 100%;
-        justify-content: center;
-      }
-      header.site .brand-logo {
-        width: 100%;
-        max-width: 100%;
-        height: auto;
-      }
-      header.site .navlinks {
-        margin-left: 0;
-        width: 100%;
-        justify-content: center;
-      }
-      header.site .navcall {
-        padding: 0.5rem 1.1rem;
-      }
-    }
-    @media (min-width: 900px) {
-      header.site .nav {
-        min-height: 0;
-        padding: 0.7rem 0;
-        align-items: center;
-      }
-      header.site .brand-logo {
-        width: auto;
-        height: 112px;
-        max-width: none;
-      }
-    }
-    @media (min-width: 1200px) {
-      header.site .brand-logo { height: 120px; }
-    }
-    .navlinks {
-      display: flex; flex-wrap: wrap; gap: 0.2rem 1rem;
-      margin-left: auto; align-items: center;
-      font-family: var(--mono); font-size: 0.75rem;
-      letter-spacing: 0.06em; text-transform: uppercase;
-    }
-    .navlinks a { color: var(--pearl-dim); text-decoration: none; }
-    .navlinks a:hover { color: var(--pearl); }
-    .navcall {
-      color: #fff !important;
-      background: var(--copper);
-      padding: 0.45rem 0.75rem;
-      text-decoration: none !important;
-      font-weight: 500;
-    }
-    .navcall:hover { background: var(--copper-text); color: #fff !important; }
-
-    .hero {
-      background: var(--bg);
-      padding: 0;
-    }
-    .hero-photo {
-      width: 100%;
-      height: 70svh;
-      min-height: 22rem;
-      max-height: 40rem;
-      overflow: hidden;
-      background: var(--bg);
-    }
-    .hero-photo img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 72%;
-    }
-    @media (min-width: 900px) {
-      .hero-photo {
-        height: 78vh;
-        max-height: 46rem;
-      }
-    }
-    .hero-copy {
-      width: min(var(--max), calc(100% - 2rem));
-      margin: 0 auto;
-      padding: 2rem 0 3.5rem;
-    }
-    .eyebrow {
-      font-family: var(--mono);
-      font-size: 0.72rem;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--copper-text);
-      opacity: 1;
-      margin: 0 0 0.8rem;
-    }
-    .hero h1 {
-      font-family: var(--display);
-      font-weight: 800;
-      font-style: normal;
-      font-size: clamp(2.7rem, 12.2vw, 5.2rem);
-      line-height: 0.96;
-      letter-spacing: -0.05em;
-      margin: 0 0 0.75rem;
-      max-width: 11.5ch;
-      color: var(--copper-text);
-    }
-    .hero .lede { color: var(--white); }
-    .byline {
-      font-family: var(--mono);
-      font-size: 0.78rem;
-      letter-spacing: 0.04em;
-      color: var(--white-dim);
-      opacity: 1;
-      margin: 0 0 0.35rem;
-    }
-    .byline + .byline { margin: 0 0 1.4rem; }
-    .hero .byline + .byline { color: var(--white); }
-    .lede {
-      max-width: 38ch;
-      color: var(--pearl-dim);
-      margin: 0 0 1.6rem;
-    }
-    .cta { display: flex; flex-wrap: wrap; gap: 0.7rem; }
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center;
-      min-height: 3rem; padding: 0.7rem 1.15rem;
-      font-family: var(--mono); font-size: 0.78rem;
-      letter-spacing: 0.08em; text-transform: uppercase;
-      text-decoration: none; border: 1px solid transparent; cursor: pointer;
-    }
-    .btn-copper { background: var(--copper); color: #fff; }
-    .btn-copper:hover { background: var(--copper-text); color: #fff; }
-    .btn-ghost { background: transparent; color: var(--copper-text); border-color: var(--copper); }
-    .btn-ghost:hover { border-color: var(--white); color: var(--white); }
-    button.btn { font: inherit; color: inherit; }
-
-    section { padding: clamp(3.5rem, 8vw, 6.5rem) 0; }
-    section + section { border-top: 1px solid var(--line); }
-    h2 {
-      font-family: var(--display);
-      font-weight: 800;
-      font-style: normal;
-      font-size: clamp(1.8rem, 3.4vw, 2.6rem);
-      line-height: 1.12;
-      letter-spacing: -0.03em;
-      margin: 0 0 0.6rem;
-    }
-    .intro {
-      color: var(--pearl-dim);
-      max-width: 48ch;
-      margin: 0 0 2.2rem;
-    }
-
-    .gallery { display: grid; gap: 1.5rem; }
-    @media (min-width: 840px) {
-      .gallery { grid-template-columns: 1.1fr 0.9fr; align-items: start; }
-      .gallery .span { grid-column: 1 / -1; }
-    }
-    figure { margin: 0; }
-    figure img, figure video {
-      width: 100%;
-      background: var(--bg-2);
-    }
-    .gallery figure:not(.span) img {
-      height: min(78vh, 40rem);
-      object-fit: cover;
-      object-position: center 62%;
-    }
-    .gallery figure.span {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-    .gallery figure.span video {
-      width: min(100%, 24rem);
-      height: auto;
-      aspect-ratio: 9 / 16;
-      object-fit: cover;
-      object-position: center 60%;
-      background: #000;
-    }
-    .gallery figure.span .placard,
-    .gallery figure.span figcaption {
-      width: 100%;
-    }
-    .placard {
-      font-family: var(--mono);
-      font-size: 0.7rem;
-      line-height: 1.55;
-      letter-spacing: 0.04em;
-      color: var(--muted);
-      margin: 0.7rem 0 0;
-      padding-top: 0.65rem;
-      border-top: 1px solid var(--line);
-    }
-    .placard strong {
-      display: block;
-      color: var(--pearl-dim);
-      font-weight: 500;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      margin-bottom: 0.15rem;
-    }
-
-    .steps { display: grid; gap: 1rem; }
-    @media (min-width: 720px) { .steps { grid-template-columns: repeat(4, 1fr); gap: 1.25rem; } }
-    .step {
-      background: var(--bg-2);
-      padding: 1.15rem 1.1rem 1.25rem;
-      border-top: 2px solid var(--line);
-    }
-    .step .n {
-      font-family: var(--mono);
-      font-size: 0.68rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--copper-text);
-    }
-    .step h3 {
-      font-family: var(--display);
-      font-size: 1.45rem;
-      font-weight: 800;
-      font-style: normal;
-      letter-spacing: -0.03em;
-      margin: 0.35rem 0 0.5rem;
-    }
-    .step p { margin: 0; color: var(--pearl-dim); font-size: 0.95rem; }
-    .pull {
-      margin: 2.2rem 0 0;
-      font-family: var(--display);
-      font-weight: 700;
-      font-style: normal;
-      font-size: clamp(1.25rem, 2.4vw, 1.7rem);
-      line-height: 1.25;
-      letter-spacing: -0.025em;
-      max-width: 36ch;
-      color: var(--pearl);
-    }
-    .note {
-      margin: 1rem 0 0;
-      font-size: 0.92rem;
-      color: var(--muted);
-      max-width: 50ch;
-    }
-
-    .types { display: grid; gap: 0; }
-    @media (min-width: 700px) { .types { grid-template-columns: 1fr 1fr; } }
-    .types li {
-      list-style: none;
-      margin: 0;
-      padding: 1rem 0;
-      border-top: 1px solid var(--line);
-      font-family: var(--display);
-      font-weight: 800;
-      font-style: normal;
-      font-size: 1.25rem;
-      letter-spacing: -0.03em;
-    }
-    .types { padding: 0; margin: 0 0 1.5rem; }
-    .types span {
-      display: block;
-      font-family: var(--sans);
-      font-size: 0.92rem;
-      color: var(--muted);
-      margin-top: 0.25rem;
-    }
-
-    .herald-intro { margin-bottom: 1.5rem; }
-    .herald-intro h2 { margin: 0; }
-    .herald-grid {
-      display: grid; gap: 2rem;
-    }
-    @media (min-width: 880px) {
-      .herald-grid { grid-template-columns: 1.15fr 0.85fr; align-items: start; gap: 2.5rem; }
-    }
-    blockquote {
-      margin: 0 0 1.4rem;
-      padding: 0;
-      border: 0;
-    }
-    blockquote p {
-      font-family: var(--display);
-      font-weight: 700;
-      font-style: normal;
-      font-size: clamp(1.2rem, 2.2vw, 1.55rem);
-      line-height: 1.25;
-      letter-spacing: -0.025em;
-      margin: 0 0 0.45rem;
-    }
-    blockquote footer {
-      font-family: var(--mono);
-      font-size: 0.72rem;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-    .hist {
-      font-size: 0.95rem;
-      color: var(--pearl-dim);
-    }
-
-    .estimator {
-      background: var(--bg-2);
-      padding: clamp(1.2rem, 3vw, 2rem);
-      border: 1px solid var(--line);
-    }
-    .est-row { margin: 0 0 1.25rem; }
-    .est-row label, .est-label {
-      display: block;
-      font-family: var(--mono);
-      font-size: 0.72rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--copper-text);
-      margin-bottom: 0.45rem;
-    }
-    input[type="range"] {
-      width: 100%;
-      accent-color: var(--copper);
-    }
-    .sq { font-family: var(--display); font-weight: 800; font-style: normal; font-size: 2rem; letter-spacing: -0.04em; margin: 0.2rem 0 0; }
-    .kinds { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-    .kinds label, .checks label {
-      display: inline-flex; align-items: center; gap: 0.4rem;
-      min-height: 2.75rem; padding: 0.35rem 0.7rem;
-      border: 1px solid var(--line);
-      background: var(--bg);
-      color: var(--pearl-dim);
-      font-size: 0.92rem;
-      cursor: pointer;
-    }
-    .kinds input, .checks input { accent-color: var(--copper); }
-    .checks { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-    .result {
-      margin-top: 0.5rem;
-      padding-top: 1.2rem;
-      border-top: 1px solid var(--line);
-    }
-    .result h3 {
-      font-family: var(--display);
-      font-weight: 800;
-      font-style: normal;
-      font-size: 1.5rem;
-      letter-spacing: -0.03em;
-      margin: 0 0 0.4rem;
-    }
-    .result p { margin: 0 0 0.7rem; color: var(--pearl-dim); }
-    .class-name { color: var(--white); }
-
-    .contact-block { text-align: left; }
-    .phone-xl {
-      font-family: var(--display);
-      font-weight: 800;
-      font-style: normal;
-      font-size: clamp(1.8rem, 5vw, 3rem);
-      letter-spacing: -0.04em;
-      text-decoration: none;
-      color: var(--copper-text);
-      display: inline-block;
-      margin: 0.4rem 0 1rem;
-    }
-    .phone-xl:hover { color: var(--white); }
-
-    footer.site {
-      border-top: 1px solid var(--line);
-      padding: 2rem 0 2.5rem;
-      color: var(--muted);
-      font-size: 0.92rem;
-    }
-    footer.site .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem 1.5rem; justify-content: space-between; }
-    footer.site a { color: var(--white-dim); text-decoration: none; }
-    footer.site a[href^="tel"], footer.site a[href^="sms"] { color: var(--copper-text); }
-    footer.site a:hover { color: var(--white); }
-    .footer-brand { display: block; line-height: 0; }
-    .footer-brand .brand-logo { height: 36px; width: auto; }
-
-    .flash { color: var(--blue-text); }
-    @media (max-width: 700px) {
-      .navlinks a.hide-sm { display: none; }
-      .hero-photo img { object-position: center 84%; }
-    }
-    @media (max-width: 899px) {
-      .navlinks a.hide-sm { display: none; }
-    }
-  </style>
+  <style>:root{--bg: #0b0a09;--bg-2: #141210;--bg-3: #1c1a17;--white: #D8D7D8;--white-dim: #AFAEAF;--muted: #908F90;--copper: #A9512E;--copper-text: #B66B4D;--blue: #01387D;--blue-text: #5A7EAA;--line: rgba(216,215,216,0.14);--pearl: #D8D7D8;--pearl-dim: #AFAEAF;--max: 70rem;--display: "Bricolage Grotesque","Arial Black",system-ui,sans-serif;--sans: "IBM Plex Sans","Source Sans 3",ui-sans-serif,system-ui,sans-serif;--mono: "IBM Plex Mono","SFMono-Regular",ui-monospace,Menlo,Consolas,monospace}*,*::before,*::after{box-sizing: border-box}html{scroll-behavior: smooth}@media (prefers-reduced-motion: reduce){html{scroll-behavior: auto}*{transition: none !important;animation: none !important}}html,body{margin: 0;background: var(--bg);color: var(--white)}body{font-family: var(--sans);font-size: 1.0625rem;line-height: 1.55;-webkit-font-smoothing: antialiased;text-rendering: optimizeLegibility}img,video{max-width: 100%;height: auto;display: block}a{color: var(--white)}a:hover{color: var(--white-dim)}a[href^="tel"]:not(.btn):not(.navcall),a[href^="sms"]:not(.btn):not(.navcall){color: var(--copper-text)}a[href^="tel"]:not(.btn):not(.navcall):hover,a[href^="sms"]:not(.btn):not(.navcall):hover{color: var(--white)}:focus-visible{outline: 2px solid var(--copper);outline-offset: 3px}.skip{position: absolute;left: 1rem;top: -4rem;background: var(--copper);color: #fff;padding: 0.6rem 1rem;z-index: 20;font-weight: 500}.skip:focus{top: 1rem}.wrap{width: min(var(--max),calc(100% - 2rem));margin-inline: auto}.wrap-narrow{width: min(42rem,calc(100% - 2rem));margin-inline: auto}header.site{position: sticky;top: 0;z-index: 10;background: rgba(11,10,9,0.88);backdrop-filter: blur(12px);border-bottom: 1px solid var(--line)}.nav{display: flex;align-items: center;gap: 0.75rem 1rem;min-height: 4rem}.brand{display: flex;align-items: center;flex: 0 0 auto;line-height: 0;text-decoration: none}header.site .brand-logo{display: block;width: 100%;height: auto}@media (max-width: 899px){header.site .nav{flex-direction: column;align-items: stretch;justify-content: center;gap: 0.55rem;min-height: 0;padding: 0.7rem 0 0.6rem}header.site .brand{width: 100%;justify-content: center}header.site .brand-logo{width: 100%;max-width: 100%;height: auto}header.site .navlinks{margin-left: 0;width: 100%;justify-content: center}header.site .navcall{padding: 0.5rem 1.1rem}}@media (min-width: 900px){header.site .nav{min-height: 0;padding: 0.7rem 0;align-items: center}header.site .brand-logo{width: auto;height: 112px;max-width: none}}@media (min-width: 1200px){header.site .brand-logo{height: 120px}}.navlinks{display: flex;flex-wrap: wrap;gap: 0.2rem 1rem;margin-left: auto;align-items: center;font-family: var(--mono);font-size: 0.75rem;letter-spacing: 0.06em;text-transform: uppercase}.navlinks a{color: var(--pearl-dim);text-decoration: none}.navlinks a:hover{color: var(--pearl)}.navcall{color: #fff !important;background: var(--copper);padding: 0.45rem 0.75rem;text-decoration: none !important;font-weight: 500}.navcall:hover{background: var(--copper-text);color: #fff !important}.hero{background: var(--bg);padding: 0}.hero-photo{width: 100%;height: 70svh;min-height: 22rem;max-height: 40rem;overflow: hidden;background: var(--bg)}.hero-photo img{width: 100%;height: 100%;object-fit: cover;object-position: center 72%}@media (min-width: 900px){.hero-photo{height: 78vh;max-height: 46rem}}.hero-copy{width: min(var(--max),calc(100% - 2rem));margin: 0 auto;padding: 2rem 0 3.5rem}.eyebrow{font-family: var(--mono);font-size: 0.72rem;letter-spacing: 0.16em;text-transform: uppercase;color: var(--copper-text);opacity: 1;margin: 0 0 0.8rem}.hero h1{font-family: var(--display);font-weight: 800;font-style: normal;font-size: clamp(2.7rem,12.2vw,5.2rem);line-height: 0.96;letter-spacing: -0.05em;margin: 0 0 0.75rem;max-width: 11.5ch;color: var(--copper-text)}.hero .lede{color: var(--white)}.byline{font-family: var(--mono);font-size: 0.78rem;letter-spacing: 0.04em;color: var(--white-dim);opacity: 1;margin: 0 0 0.35rem}.byline + .byline{margin: 0 0 1.4rem}.hero .byline + .byline{color: var(--white)}.lede{max-width: 38ch;color: var(--pearl-dim);margin: 0 0 1.6rem}.cta{display: flex;flex-wrap: wrap;gap: 0.7rem}.btn{display: inline-flex;align-items: center;justify-content: center;min-height: 3rem;padding: 0.7rem 1.15rem;font-family: var(--mono);font-size: 0.78rem;letter-spacing: 0.08em;text-transform: uppercase;text-decoration: none;border: 1px solid transparent;cursor: pointer}.btn-copper{background: var(--copper);color: #fff}.btn-copper:hover{background: var(--copper-text);color: #fff}.btn-ghost{background: transparent;color: var(--copper-text);border-color: var(--copper)}.btn-ghost:hover{border-color: var(--white);color: var(--white)}button.btn{font: inherit;color: inherit}section{padding: clamp(3.5rem,8vw,6.5rem) 0}section + section{border-top: 1px solid var(--line)}h2{font-family: var(--display);font-weight: 800;font-style: normal;font-size: clamp(1.8rem,3.4vw,2.6rem);line-height: 1.12;letter-spacing: -0.03em;margin: 0 0 0.6rem}.intro{color: var(--pearl-dim);max-width: 48ch;margin: 0 0 2.2rem}.gallery{display: grid;gap: 1.5rem}@media (min-width: 840px){.gallery{grid-template-columns: 1.1fr 0.9fr;align-items: start}.gallery .span{grid-column: 1 / -1}}figure{margin: 0}figure img,figure video{width: 100%;background: var(--bg-2)}.gallery figure:not(.span) img{height: min(78vh,40rem);object-fit: cover;object-position: center 62%}.gallery figure.span{display: flex;flex-direction: column;align-items: center}.gallery figure.span video{width: min(100%,24rem);height: auto;aspect-ratio: 9 / 16;object-fit: cover;object-position: center 60%;background: #000}.gallery figure.span .placard,.gallery figure.span figcaption{width: 100%}.placard{font-family: var(--mono);font-size: 0.7rem;line-height: 1.55;letter-spacing: 0.04em;color: var(--muted);margin: 0.7rem 0 0;padding-top: 0.65rem;border-top: 1px solid var(--line)}.placard strong{display: block;color: var(--pearl-dim);font-weight: 500;letter-spacing: 0.08em;text-transform: uppercase;margin-bottom: 0.15rem}.steps{display: grid;gap: 1rem}@media (min-width: 720px){.steps{grid-template-columns: repeat(4,1fr);gap: 1.25rem}}.step{background: var(--bg-2);padding: 1.15rem 1.1rem 1.25rem;border-top: 2px solid var(--line)}.step .n{font-family: var(--mono);font-size: 0.68rem;letter-spacing: 0.14em;text-transform: uppercase;color: var(--copper-text)}.step h3{font-family: var(--display);font-size: 1.45rem;font-weight: 800;font-style: normal;letter-spacing: -0.03em;margin: 0.35rem 0 0.5rem}.step p{margin: 0;color: var(--pearl-dim);font-size: 0.95rem}.pull{margin: 2.2rem 0 0;font-family: var(--display);font-weight: 700;font-style: normal;font-size: clamp(1.25rem,2.4vw,1.7rem);line-height: 1.25;letter-spacing: -0.025em;max-width: 36ch;color: var(--pearl)}.note{margin: 1rem 0 0;font-size: 0.92rem;color: var(--muted);max-width: 50ch}.types{display: grid;gap: 0}@media (min-width: 700px){.types{grid-template-columns: 1fr 1fr}}.types li{list-style: none;margin: 0;padding: 1rem 0;border-top: 1px solid var(--line);font-family: var(--display);font-weight: 800;font-style: normal;font-size: 1.25rem;letter-spacing: -0.03em}.types{padding: 0;margin: 0 0 1.5rem}.types span{display: block;font-family: var(--sans);font-size: 0.92rem;color: var(--muted);margin-top: 0.25rem}.herald-intro{margin-bottom: 1.5rem}.herald-intro h2{margin: 0}.herald-grid{display: grid;gap: 2rem}@media (min-width: 880px){.herald-grid{grid-template-columns: 1.15fr 0.85fr;align-items: start;gap: 2.5rem}}blockquote{margin: 0 0 1.4rem;padding: 0;border: 0}blockquote p{font-family: var(--display);font-weight: 700;font-style: normal;font-size: clamp(1.2rem,2.2vw,1.55rem);line-height: 1.25;letter-spacing: -0.025em;margin: 0 0 0.45rem}blockquote footer{font-family: var(--mono);font-size: 0.72rem;letter-spacing: 0.06em;text-transform: uppercase;color: var(--muted)}.hist{font-size: 0.95rem;color: var(--pearl-dim)}.estimator{background: var(--bg-2);padding: clamp(1.2rem,3vw,2rem);border: 1px solid var(--line)}.est-row{margin: 0 0 1.25rem}.est-row label,.est-label{display: block;font-family: var(--mono);font-size: 0.72rem;letter-spacing: 0.1em;text-transform: uppercase;color: var(--copper-text);margin-bottom: 0.45rem}input[type="range"]{width: 100%;accent-color: var(--copper)}.sq{font-family: var(--display);font-weight: 800;font-style: normal;font-size: 2rem;letter-spacing: -0.04em;margin: 0.2rem 0 0}.kinds{display: flex;flex-wrap: wrap;gap: 0.5rem}.kinds label,.checks label{display: inline-flex;align-items: center;gap: 0.4rem;min-height: 2.75rem;padding: 0.35rem 0.7rem;border: 1px solid var(--line);background: var(--bg);color: var(--pearl-dim);font-size: 0.92rem;cursor: pointer}.kinds input,.checks input{accent-color: var(--copper)}.checks{display: flex;flex-wrap: wrap;gap: 0.5rem}.result{margin-top: 0.5rem;padding-top: 1.2rem;border-top: 1px solid var(--line)}.result h3{font-family: var(--display);font-weight: 800;font-style: normal;font-size: 1.5rem;letter-spacing: -0.03em;margin: 0 0 0.4rem}.result p{margin: 0 0 0.7rem;color: var(--pearl-dim)}.class-name{color: var(--white)}.contact-block{text-align: left}.phone-xl{font-family: var(--display);font-weight: 800;font-style: normal;font-size: clamp(1.8rem,5vw,3rem);letter-spacing: -0.04em;text-decoration: none;color: var(--copper-text);display: inline-block;margin: 0.4rem 0 1rem}.phone-xl:hover{color: var(--white)}footer.site{border-top: 1px solid var(--line);padding: 2rem 0 2.5rem;color: var(--muted);font-size: 0.92rem}footer.site .wrap{display: flex;flex-wrap: wrap;align-items: center;gap: 0.8rem 1.5rem;justify-content: space-between}footer.site a{color: var(--white-dim);text-decoration: none}footer.site a[href^="tel"],footer.site a[href^="sms"]{color: var(--copper-text)}footer.site a:hover{color: var(--white)}.footer-brand{display: block;line-height: 0}.footer-brand .brand-logo{height: 36px;width: auto}.flash{color: var(--blue-text)}@media (max-width: 700px){.navlinks a.hide-sm{display: none}.hero-photo img{object-position: center 84%}}@media (max-width: 899px){.navlinks a.hide-sm{display: none}}@font-face{font-family: Syne;src: url(fonts/Syne-ExtraBold.woff2) format("woff2");font-weight: 800;font-display: swap}@font-face{font-family: Outfit;src: url(fonts/Outfit-Regular.woff2) format("woff2");font-weight: 400;font-display: swap}@font-face{font-family: Outfit;src: url(fonts/Outfit-Medium.woff2) format("woff2");font-weight: 500;font-display: swap}@font-face{font-family: Outfit;src: url(fonts/Outfit-SemiBold.woff2) format("woff2");font-weight: 600;font-display: swap}:root,[data-theme="midnight-vein"]{--mv-ink: #0E0F11;--mv-graphite: #222426;--mv-warm: #3B332E;--mv-smoked: #5E4A3C;--mv-vein: #9B6539;--mv-gold: #A9723E;--mv-bone: #E8E3DB;--mv-bone-dim: #B3AA9E;--c-ground: var(--mv-ink);--c-surface: var(--mv-graphite);--c-surface-2: var(--mv-warm);--c-line: var(--mv-smoked);--c-text: var(--mv-bone);--c-text-muted: var(--mv-bone-dim);--c-accent: var(--mv-vein);--c-headline-accent: var(--mv-gold);--c-cta-bg: var(--mv-bone);--c-cta-text: var(--mv-ink);--c-scrim: rgba(14,15,17,.86);--f-head: "Syne","Arial Black",system-ui,sans-serif;--f-body: "Outfit",system-ui,sans-serif;--f-cap: "Newsreader",Georgia,serif}[data-theme="neutral"]{--c-ground: #101010;--c-surface: #1B1B1B;--c-surface-2: #262626;--c-line: #3A3A3A;--c-text: #ECECEC;--c-text-muted: #A8A8A8;--c-accent: #9A9A9A;--c-headline-accent: #FFFFFF;--c-cta-bg: #ECECEC;--c-cta-text: #101010;--c-scrim: rgba(16,16,16,.86);--f-head: "Bricolage Grotesque","Arial Black",system-ui,sans-serif;--f-body: "IBM Plex Sans",ui-sans-serif,system-ui,sans-serif;--f-cap: "IBM Plex Sans",ui-sans-serif,system-ui,sans-serif}:root{--margin: 16px;--gutter: 8px;--tap: 48px;--header-h: 56px;--maxw: 1200px;--bg: var(--c-ground);--bg-2: var(--c-surface);--bg-3: var(--c-surface-2);--white: var(--c-text);--white-dim: var(--c-text-muted);--muted: var(--c-text-muted);--pearl: var(--c-text);--pearl-dim: var(--c-text-muted);--line: var(--c-line);--copper: var(--c-cta-bg);--copper-text: var(--c-text-muted);--blue-text: var(--c-headline-accent);--display: var(--f-head);--sans: var(--f-body);--mono: var(--f-body)}@media (min-width: 900px){:root{--margin: 40px;--gutter: 16px;--header-h: 72px}}body{font-family: var(--f-body)}.skip{color: var(--c-cta-text)}.gold{color: var(--c-headline-accent)}:focus-visible{outline: 3px solid var(--c-text);outline-offset: 3px}header.site .nav{min-height: var(--header-h);height: var(--header-h);padding: 0;flex-direction: row;align-items: center;justify-content: space-between}header.site .brand{width: auto;min-height: 44px}header.site .brand-logo,header.site .brand-logo{height: 38px;width: auto;max-width: none}@media (min-width: 900px){header.site .brand-logo{height: 58px}}header.site .navlinks{margin-left: auto;width: auto;gap: 0 12px;font-family: var(--f-body);font-size: 15px;font-weight: 500;letter-spacing: 0;text-transform: none}header.site .navlinks a{display: inline-flex;align-items: center;min-height: 44px;padding: 0 6px}header.site .navcall{padding: 0 14px;background: transparent;border: 1px solid var(--c-line);color: var(--c-text) !important;font-weight: 600;border-radius: 2px}header.site .navcall:hover{background: var(--c-surface)}footer.site .brand-logo{height: 36px;width: auto}footer.site a{display: inline-flex;align-items: center;min-height: 44px}.btn{min-height: var(--tap);font-family: var(--f-body);font-size: 16px;font-weight: 600;letter-spacing: .01em;text-transform: none;border-radius: 2px;border: 1px solid var(--c-text)}.btn-primary,.btn-copper,button.btn-copper{background: var(--c-cta-bg);color: var(--c-cta-text)}.btn-primary:hover,.btn-copper:hover{background: #fff;color: var(--c-cta-text)}.btn-ghost{background: transparent;color: var(--c-text);border-color: var(--c-line)}.btn-ghost:hover{border-color: var(--c-text);color: var(--c-text)}a[href^="tel"]:not(.btn):not(.navcall),a[href^="sms"]:not(.btn):not(.navcall){color: var(--c-text);text-decoration-color: var(--c-accent)}.eyebrow{font-family: var(--f-body);font-weight: 600;font-size: 12px;letter-spacing: .14em;color: var(--c-text-muted)}h1,h2,h3,.step h3,.sq,.phone-xl{font-family: var(--f-head)}.phone-xl{color: var(--c-text)}.types li{font-family: var(--f-head)}section{padding: clamp(3rem,6vw,6rem) 0}.estimator input[type="range"]{height: 44px;accent-color: var(--c-text)}.kinds label,.checks label{min-height: 44px}.hero{padding: 24px 0 0;background: var(--c-ground)}.hero .wrap{width: 100%;max-width: calc(var(--maxw) + 2 * var(--margin));padding: 0 var(--margin);margin: 0 auto}.hero h1{font-size: 30px;line-height: 1.04;letter-spacing: -.01em;margin: 0 0 10px;max-width: 12em;color: var(--c-text)}.hero .byline{font-family: var(--f-body);font-size: 13px;letter-spacing: 0;color: var(--c-text-muted);margin: 0 0 14px}.hero .lede{display: none}@media (min-width: 900px){.hero{padding-top: 48px}.hero h1{font-size: 56px}.hero .row{display: grid;grid-template-columns: 7fr 5fr;gap: var(--gutter);align-items: end}.hero .lede{display: block;margin: 0;color: var(--c-text-muted)}}.hero .cta{margin-top: 6px}.cta .btn{flex: 1 1 auto}@media (min-width: 900px){.cta .btn{flex: 0 0 auto}}.wall-block{margin-top: 28px}.wall-head{margin: 0 0 14px;color: var(--c-text-muted);font-size: 12px;letter-spacing: .12em;text-transform: uppercase;font-weight: 600}.wall{list-style: none;margin: 0;padding: 0;display: grid;grid-template-columns: 1fr 1fr;gap: var(--gutter)}.tile{margin: 0;display: flex;background: var(--c-surface);border: 1px solid transparent}.tile a.tap{display: flex;flex-direction: column;flex: 1;position: relative;text-decoration: none;color: var(--c-text);min-height: 44px}.tile .ph{display: block;aspect-ratio: 4 / 5;overflow: hidden;background: var(--c-surface)}.tile picture,.tile img{display: block;width: 100%;height: 100%}.tile img{object-fit: cover}.tile .n{position: absolute;top: 8px;left: 8px;background: var(--c-scrim);color: var(--c-text);font: 800 13px/1 var(--f-head);padding: 6px 7px 5px;border-left: 2px solid var(--c-accent)}.figcap{display: flex;flex-direction: column;gap: 6px;padding: 9px 10px 11px;min-height: 66px}.chip{align-self: flex-start;font: 600 11px/1 var(--f-body);letter-spacing: .1em;text-transform: uppercase;color: var(--c-text-muted);border: 1px solid var(--c-line);padding: 5px 7px 4px;border-radius: 2px}.cap,.night-cap{font: italic 400 14px/1.35 var(--f-cap);color: var(--c-text-muted);margin: 0}.tile.lead{grid-column: 1 / -1;border-color: var(--c-accent)}.tile.lead .ph{aspect-ratio: 1 / 1}.tile.lead .figcap{padding: 14px 14px 6px;gap: 8px}.kick{font: 600 12px/1.2 var(--f-body);letter-spacing: .12em;text-transform: uppercase;color: var(--c-text-muted)}.lead-h{font: 800 22px/1.1 var(--f-head)}.go{font: 600 15px/1 var(--f-body);min-height: 48px;display: flex;align-items: center;border-top: 1px solid var(--c-line);margin-top: 6px}.tile.t6 .ph,.tile.t7 .ph{aspect-ratio: 16 / 10}.tile.t6,.tile.t7{grid-column: 1 / -1}.wall-cta{display: none}.gallery-foot{margin: 22px 0 0;font: italic 400 15px/1.4 var(--f-cap);color: var(--c-text-muted)}.gallery-foot a{font-style: normal;display: inline-flex;align-items: center;min-height: 44px}@media (min-width: 900px){.wall{grid-template-columns: repeat(12,1fr)}.tile{grid-column: span 3}.tile .ph,.tile.t6 .ph,.tile.t7 .ph{aspect-ratio: auto;height: 360px}.tile.lead{grid-column: 7 / span 6;grid-row: 1 / span 2}.tile.lead .ph{aspect-ratio: auto;height: auto;flex: 1;min-height: 0}.lead-h{font-size: 34px}.tile.t6,.tile.t7{grid-column: span 4}.wall-cta{display: flex;grid-column: span 4;flex-direction: column;justify-content: space-between;border: 1px solid var(--c-line);padding: 24px;background: var(--c-ground)}.wall-cta-h{font: 800 26px/1.1 var(--f-head)}.figcap{min-height: 72px;padding: 11px 12px 13px}}.more-sec{padding: 3rem 0}.more-h{font-size: 24px;margin: 0 0 14px}.grid{list-style: none;margin: 0 0 1rem;padding: 0;display: grid;gap: var(--gutter);grid-template-columns: repeat(2,1fr)}@media (min-width: 900px){.grid{grid-template-columns: repeat(4,1fr)}}dialog#viewer{width: min(60rem,100vw);max-width: 100vw;max-height: 100dvh;height: 100dvh;margin: 0 auto;padding: 0;border: 0;background: var(--c-ground);color: var(--c-text)}@media (min-width: 900px){dialog#viewer{height: auto;max-height: 92vh;margin-top: 4vh;border: 1px solid var(--c-line)}}dialog#viewer::backdrop{background: rgba(0,0,0,.8)}.v-head{position: sticky;top: 0;z-index: 2;display: flex;align-items: center;justify-content: space-between;gap: 1rem;padding: 4px 8px 4px 16px;background: var(--c-scrim);border-bottom: 1px solid var(--c-line)}.v-head h2{font-size: 18px;margin: 0}.v-close{font-size: 2rem;line-height: 1;background: none;border: 0;color: var(--c-text);cursor: pointer;min-width: 48px;min-height: 48px}.v-body{padding: 16px;display: grid;gap: 16px}.v-body figure img{width: 100%;height: auto}.v-body video{width: min(100%,24rem);aspect-ratio: 9 / 16;background: #000;margin: 0 auto}.v-note{font: italic 400 14px/1.35 var(--f-cap);color: var(--c-text-muted);margin: 0}.ba{position: relative;aspect-ratio: 3 / 2;max-width: 40rem;overflow: hidden;background: var(--c-surface);user-select: none;touch-action: pan-y}.ba-img,.ba-img picture,.ba-img img{position: absolute;inset: 0;width: 100%;height: 100%}.ba-img img{object-fit: cover}.ba-after{clip-path: inset(0 0 0 var(--pos))}.ba::after{content: "";position: absolute;top: 0;bottom: 0;left: var(--pos);width: 2px;margin-left: -1px;background: var(--c-text);pointer-events: none}.ba-handle{position: absolute;top: 50%;left: var(--pos);width: 48px;height: 48px;margin: -24px 0 0 -24px;border-radius: 50%;border: 2px solid var(--c-accent);background: var(--c-scrim);pointer-events: none;z-index: 1}.ba-handle::before{content: "\2194";position: absolute;inset: 0;display: grid;place-items: center;font-size: 22px;color: var(--c-text)}.ba-range{position: absolute;inset: 0;width: 100%;height: 100%;margin: 0;opacity: 0;cursor: ew-resize}.ba:focus-within{outline: 3px solid var(--c-text);outline-offset: 3px}.ba-tag{position: absolute;top: 8px;font: 600 11px/1 var(--f-body);letter-spacing: .1em;text-transform: uppercase;background: var(--c-scrim);padding: 5px 7px;pointer-events: none}.ba-tag-b{left: 8px}.ba-tag-a{right: 8px}.view{display: none;padding-top: 24px}.view:target,body.mn-on .view{display: block}body:has(#meineke-nights:target) #home,body.mn-on #home{display: none}.view .wrap{max-width: calc(var(--maxw) + 2 * var(--margin));padding: 0 var(--margin)}.back{display: inline-flex;align-items: center;min-height: 44px;color: var(--c-text-muted);text-decoration: none}.mn-hero{display: grid;gap: 16px}.mn-hero .eyebrow{margin-bottom: 4px}.mn-h1{font-weight: 700;font-size: 25px;line-height: 1.04;letter-spacing: -.01em;margin: 6px 0 14px;color: var(--c-text);max-width: none}.mn-hero-img{margin: 0;aspect-ratio: 1 / 1;overflow: hidden;background: var(--c-surface)}.mn-hero-img picture,.mn-hero-img img{width: 100%;height: 100%;object-fit: cover;display: block}@media (min-width: 900px){.view{padding-top: 40px}.mn-hero{grid-template-columns: 7fr 5fr;gap: 40px;align-items: center}.mn-h1{font-size: 52px}.mn-hero-img{aspect-ratio: 4 / 5}}.strip{list-style: none;display: flex;align-items: center;justify-content: space-between;gap: 2px;margin: 32px 0 0;padding: 14px 0;border-top: 1px solid var(--c-accent);border-bottom: 1px solid var(--c-line);font: 600 12px/1.2 var(--f-body)}.strip li{display: flex;flex-direction: column;align-items: center;gap: 2px}.strip b{font: 800 18px/1 var(--f-head);color: var(--c-text)}.strip span{color: var(--c-text-muted);letter-spacing: .04em}.strip .gap{color: var(--c-headline-accent)}.view .intro{margin: 24px 0 0;max-width: 44em;color: var(--c-text)}.nights{display: grid;gap: 48px;margin: 40px 0 48px}.night{display: grid;gap: 14px;border-top: 1px solid var(--c-accent);padding-top: 14px}.night .num{font: 800 64px/0.9 var(--f-head);color: var(--c-accent);display: block}.night-label{margin: 0 0 6px;color: var(--c-text);letter-spacing: .1em;text-transform: uppercase;font-size: 12px;font-weight: 600}.night-fig{margin: 0}.night-fig img{width: 100%;height: auto;display: block}.extras{display: grid;grid-template-columns: 1fr 1fr;gap: var(--gutter);margin-top: var(--gutter)}.extras figure{margin: 0}.extras img{width: 100%;height: auto;display: block}.vid{position: relative;padding: 0;border: 0;background: #000;cursor: pointer;display: block;width: 100%;max-width: 360px;min-height: 48px}.vid img{width: 100%;height: auto}.vid .badge{position: absolute;left: 8px;bottom: 8px;font: 600 11px/1 var(--f-body);letter-spacing: .1em;text-transform: uppercase;background: var(--c-scrim);color: var(--c-text);padding: 6px 8px}.night .play{margin-top: 10px}@media (min-width: 900px){.night{grid-template-columns: 4fr 8fr;gap: 32px}.extras{grid-template-columns: repeat(4,1fr)}}.mn-cta{margin-bottom: 48px}@media (max-width: 899px){header.site .navlinks a.hide-sm{display: none}}.night-media{max-width: 560px}@media (min-width: 900px){.night-media{max-width: 640px}}@media (max-width: 379px){.hero h1{font-size: 28px}}[data-theme="midnight-vein"]{--c-copper-text: #E0A56A}[data-theme="midnight-vein"] .gold,[data-theme="midnight-vein"] .strip .gap,[data-theme="midnight-vein"] .night .num{color: var(--c-copper-text)}@media (max-width: 379px){.strip span{letter-spacing: 0}}</style>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="site">
     <div class="wrap nav">
       <a class="brand" href="#top">
-          <img class="brand-logo" src="img/logo-epoxy561.webp" srcset="img/logo-header-2x.webp 518w, img/logo-epoxy561.webp 1599w" sizes="(max-width: 899px) min(100vw - 2rem, 22.5rem), 555px" width="1599" height="346" alt="Epoxy561">
+          <img class="brand-logo" src="img/lockup-epoxy561.svg" width="809" height="228" alt="Epoxy561">
         </a>
       <nav class="navlinks" aria-label="Primary">
         <a class="hide-sm" href="#work">Work</a>
@@ -529,56 +72,80 @@
   </header>
 
   <main id="main">
+  <div id="home">
     <section class="hero" id="top" aria-label="Introduction">
-      <div class="hero-photo">
-        <img src="img/hero-pour.jpg" width="1080" height="1805" alt="A glossy blue metallic epoxy floor in a commercial break room at Sailfish Marina, Palm Beach Shores, still from job footage. Light fixtures reflect in the cured surface.">
-      </div>
-      <div class="hero-copy">
-        <p class="eyebrow">South Florida · Commercial first</p>
-        <h1>Every Floor is Poured <span class="flash">to Be a Forever Floor</span></h1>
-        <p class="byline">Justin Keith Quintana · South Florida</p>
-        <p class="byline">As featured in The Miami Herald, 2007.</p>
-        <p class="lede">Epoxy floors for shops, rooms, and workspaces. Prep is the work. The pour is what you see. A site visit sets the number.</p>
+      <div class="wrap">
+        <div class="row">
+          <div class="hero-text">
+            <p class="eyebrow">South Florida · Commercial first</p>
+            <h1>Every Floor is Poured <span class="gold">to Be a Forever Floor</span></h1>
+            <p class="byline">Justin Keith Quintana · South Florida · As featured in The Miami Herald, 2007.</p>
+          </div>
+          <p class="lede">Epoxy floors for shops, rooms, and workspaces. Prep is the work. The pour is what you see. A site visit sets the number.</p>
+        </div>
         <div class="cta">
-          <a class="btn btn-copper" href="tel:+17862980758">Call 786-298-0758</a>
+          <a class="btn btn-primary" href="tel:+17862980758">Call 786-298-0758</a>
           <a class="btn btn-ghost" href="sms:+17862980758?&amp;body=FLOOR">Text FLOOR</a>
+        </div>
+        <!-- HERO WALL: 7 distinct floors, PLATE order, DESIGN grid (390: 2 cols; 1280: 12 cols). Tile 3 opens #meineke-nights. -->
+        <div id="work" class="wall-block">
+          <p class="label wall-head">Floor by floor.</p>
+          <ul class="wall" role="list">
+        <li class="tile t1">
+          <a class="tap" href="#job-copper-2018" data-job="copper-2018">
+            <span class="ph"><picture><img src="img/w/wall-01-copper-800.webp" srcset="img/w/wall-01-copper-400.webp 400w, img/w/wall-01-copper-800.webp 800w, img/w/wall-01-copper-1600.webp 1600w" sizes="(min-width: 900px) 300px, calc(50vw - 1.5rem)" width="3024" height="4032" loading="eager" decoding="async" alt="Copper-bronze metallic epoxy floor in an empty room with a wood-plank accent wall."></picture></span><span class="n">01</span>
+            <span class="figcap"><span class="chip">Dec 2018</span><span class="cap">Copper-bronze metallic, December 2018.</span></span>
+          </a>
+        </li>
+        <li class="tile t2">
+          <a class="tap" href="#job-blue-2019" data-job="blue-2019">
+            <span class="ph"><picture><img src="img/w/wall-02-blue-800.webp" srcset="img/w/wall-02-blue-400.webp 400w, img/w/wall-02-blue-800.webp 800w, img/w/wall-02-blue-1600.webp 1600w" sizes="(min-width: 900px) 300px, calc(50vw - 1.5rem)" width="2268" height="3024" loading="lazy" decoding="async" alt="Solid royal blue high-gloss epoxy floor in a small room."></picture></span><span class="n">02</span>
+            <span class="figcap"><span class="chip">Jan 2019</span><span class="cap">Solid royal blue, January 2019.</span></span>
+          </a>
+        </li>
+        <li class="tile t3 lead">
+          <a class="tap" href="#meineke-nights" data-job="flake-2022" data-link="1">
+            <span class="ph"><picture><source type="image/avif" srcset="img/w/wall-03-flake-400.avif 400w, img/w/wall-03-flake-800.avif 800w, img/w/wall-03-flake-1600.avif 1600w" sizes="(min-width: 900px) 580px, calc(100vw - 2rem)"><img src="img/w/wall-03-flake-800.webp" srcset="img/w/wall-03-flake-400.webp 400w, img/w/wall-03-flake-800.webp 800w, img/w/wall-03-flake-1600.webp 1600w" sizes="(min-width: 900px) 580px, calc(100vw - 2rem)" width="2031" height="2708" loading="eager" decoding="async" fetchpriority="high" alt="Silver-gray vinyl flake floor in the Meineke service bay on Route 46 in Ledgewood, with red and blue lift posts."></picture></span><span class="n">03</span>
+            <span class="figcap"><span class="kick">Meineke · Route 46 · Ledgewood</span><span class="lead-h">Six nights. <span class="gold">Zero downtime.</span></span><span class="chip">2022</span><span class="cap">Meineke, Route 46. Silver flake service bay, 2022. Six nights.</span><span class="go">Open Meineke Nights &rarr;</span></span>
+          </a>
+        </li>
+        <li class="tile t4">
+          <a class="tap" href="#job-redgold-2018" data-job="redgold-2018">
+            <span class="ph"><picture><source type="image/avif" srcset="img/w/wall-04-redgold-400.avif 400w, img/w/wall-04-redgold-800.avif 800w, img/w/wall-04-redgold-1600.avif 1600w" sizes="(min-width: 900px) 300px, calc(50vw - 1.5rem)"><img src="img/w/wall-04-redgold-800.webp" srcset="img/w/wall-04-redgold-400.webp 400w, img/w/wall-04-redgold-800.webp 800w, img/w/wall-04-redgold-1600.webp 1600w" sizes="(min-width: 900px) 300px, calc(50vw - 1.5rem)" width="2268" height="3024" loading="lazy" decoding="async" alt="Red, gold and black metallic epoxy garage floor with a red cove edge."></picture></span><span class="n">04</span>
+            <span class="figcap"><span class="chip">Dec 2018</span><span class="cap">Red and gold metallic garage, December 2018.</span></span>
+          </a>
+        </li>
+        <li class="tile t5">
+          <a class="tap" href="#job-marble-2025" data-job="marble-2025">
+            <span class="ph"><picture><source type="image/avif" srcset="img/w/wall-05-marble-400.avif 400w, img/w/wall-05-marble-800.avif 800w, img/w/wall-05-marble-1068.avif 1068w" sizes="(min-width: 900px) 300px, calc(50vw - 1.5rem)"><img src="img/w/wall-05-marble-800.webp" srcset="img/w/wall-05-marble-400.webp 400w, img/w/wall-05-marble-800.webp 800w, img/w/wall-05-marble-1068.webp 1068w" sizes="(min-width: 900px) 300px, calc(50vw - 1.5rem)" width="1068" height="1424" loading="lazy" decoding="async" alt="Gray, white and black marble-look metallic epoxy garage floor in daylight."></picture></span><span class="n">05</span>
+            <span class="figcap"><span class="chip">Mar 2025</span><span class="cap">Gray and white marble metallic garage, March 2025.</span></span>
+          </a>
+        </li>
+        <li class="tile t6">
+          <a class="tap" href="#job-blackgold-2025" data-job="blackgold-2025">
+            <span class="ph"><picture><img src="img/w/wall-06-blackgold-800.webp" srcset="img/w/wall-06-blackgold-400.webp 400w, img/w/wall-06-blackgold-800.webp 800w, img/w/wall-06-blackgold-1600.webp 1600w" sizes="(min-width: 900px) 400px, calc(100vw - 2rem)" width="3060" height="4080" loading="lazy" decoding="async" alt="Black, gold and amber metallic epoxy floor in a windowed room."></picture></span><span class="n">06</span>
+            <span class="figcap"><span class="chip">Jul 2025</span><span class="cap">Black and gold metallic, July 2025.</span></span>
+          </a>
+        </li>
+        <li class="wall-cta"><span class="wall-cta-h">Tell us the room.</span><span class="wall-cta-b"><a class="btn btn-primary" href="tel:+17862980758">Call or text 786-298-0758</a></span></li>
+        <li class="tile t7">
+          <a class="tap" href="#job-silver-2020" data-job="silver-2020">
+            <span class="ph"><picture><img src="img/w/wall-07-silver-800.webp" srcset="img/w/wall-07-silver-400.webp 400w, img/w/wall-07-silver-800.webp 800w, img/w/wall-07-silver-1600.webp 1600w" sizes="(min-width: 900px) 400px, calc(100vw - 2rem)" width="2340" height="3120" loading="lazy" decoding="async" alt="Silver and white metallic epoxy floor across a warehouse."></picture></span><span class="n">07</span>
+            <span class="figcap"><span class="chip">May 2020</span><span class="cap">Silver metallic warehouse, May 2020.</span></span>
+          </a>
+        </li>
+          </ul>
+          <p class="gallery-foot">Never the same floor twice. Call or text <a href="tel:+17862980758">786-298-0758</a>.</p>
         </div>
       </div>
     </section>
 
-    <section id="work">
+    <section id="more-work" class="more-sec" aria-labelledby="more-title">
       <div class="wrap">
-        <p class="eyebrow">One job, on record</p>
-        <h2>The floor, not a stock catalog.</h2>
-        <p class="intro">This is real job footage from a commercial break room at Sailfish Marina in Palm Beach Shores, not a library picture.</p>
-        <div class="gallery">
-          <figure>
-            <img src="img/gallery-room.jpg" width="720" height="1280" alt="The same blue metallic floor looking down the length of a commercial break room at Sailfish Marina, Palm Beach Shores, with a microwave, coffee station, and posted notices on the far wall.">
-            <figcaption class="placard">
-              <strong>Room</strong>
-              Surface: metallic epoxy<br>
-              Setting: commercial break room, Sailfish Marina, Palm Beach Shores<br>
-              Still from job footage of a commercial break room, Sailfish Marina, Palm Beach Shores
-            </figcaption>
-          </figure>
-          <figure>
-            <img src="img/gallery-work.jpg" width="720" height="1280" alt="The blue metallic floor of a commercial break room at Sailfish Marina, Palm Beach Shores, beside a stainless utility sink, showing a working room rather than an empty showroom.">
-            <figcaption class="placard">
-              <strong>In use</strong>
-              Same floor, same room. A sink and a work counter in the frame, not a bare slab.
-            </figcaption>
-          </figure>
-          <figure class="span">
-            <video controls playsinline preload="metadata" poster="img/video-poster.jpg" width="720" height="1280">
-              <source src="img/job-metallic.mp4" type="video/mp4">
-              Your browser cannot play this video. The stills above are from the same footage.
-            </video>
-            <figcaption class="placard">
-              <strong>Job footage</strong>
-              Short walk of the finished floor in a commercial break room at Sailfish Marina, Palm Beach Shores. Sound is off in this copy. Filmed on a phone; original file dated January 26, 2022.
-            </figcaption>
-          </figure>
-        </div>
+        <h2 id="more-title" class="more-h">More work</h2>
+        <ul class="grid" id="job-grid" role="list"></ul>
+        <button type="button" class="btn btn-ghost" id="more-btn" hidden>Show more</button>
+        <noscript><p class="note">The job viewer needs JavaScript. Call or text 786-298-0758 for photos of any job.</p></noscript>
       </div>
     </section>
 
@@ -636,7 +203,7 @@
       </div>
       <div class="wrap herald-grid">
         <figure>
-          <img src="img/herald-clipping.jpg" width="726" height="770" alt="Photograph of the printed Miami Herald clipping, Florida Find, Sunday May 20, 2007, page 3H, titled Floors to order, featuring Justin Keith Quintana and Joseph Stabile of Gourmet Floors.">
+          <img loading="lazy" decoding="async" src="img/herald-clipping.jpg" width="726" height="770" alt="Photograph of the printed Miami Herald clipping, Florida Find, Sunday May 20, 2007, page 3H, titled Floors to order, featuring Justin Keith Quintana and Joseph Stabile of Gourmet Floors.">
           <figcaption class="placard">
             <strong>The Miami Herald</strong>
             “Floors to order,” Florida Find, page 3H, Sunday, May 20, 2007. Photograph of the printed clipping. The Gourmet Floors phone and email printed in 2007 are no longer in use. Call or text 786-298-0758.
@@ -652,7 +219,8 @@
             <p>“These flooring systems were designed for schools, laboratories and hospitals to last decades — we just make them pretty.”</p>
             <footer>Same article</footer>
           </blockquote>
-          <p class="hist">The Herald printed a 2007 installed range of $4 to $6 per square foot. That figure is from 2007 and is not a current price. Current work is priced after a site visit.</p>
+          <!-- STAGE: 2007 Herald dollar range removed (no-prices rule). -->
+          <p class="hist">Current work is priced after a site visit.</p>
         </div>
       </div>
     </section>
@@ -711,12 +279,78 @@
         </div>
       </div>
     </section>
+  </div>
+
+    <!-- MEINEKE NIGHTS (#meineke-nights view, reached from wall tile 3).
+         JKQ FINAL CALL REQUIRED BEFORE LIVE: the 2022 contract allows promo images only "per what is allowed by any governing Meineke corporate policy".
+         Night captions: stage of the work plus the year only (JKQ Q3, 12 Dec). Worker-torso stills held out; shop sign is in Night 3.
+         Night 4 still is the video frame nights-04-grind-poster-720.webp (JKQ Q5: no set rules on stills). Night 5 loop dropped (LT re-QC v3.6): stills only, nights-05a lead. -->
+    <section id="meineke-nights" class="view" aria-labelledby="mn-title">
+      <div class="wrap">
+        <div class="mn-hero">
+          <div class="mn-hero-text">
+            <p class="eyebrow"><a href="#work" class="back">&larr; All floors</a></p>
+            <p class="eyebrow">Meineke · Route 46 · Ledgewood</p>
+            <h2 id="mn-title" class="mn-h1">Meineke, Route 46.<br>Six nights.<br><span class="gold">Zero downtime.</span></h2>
+            <p class="lede">Forty years of a busy muffler shop in Ledgewood. The oil ingester sat between nights so the shop could open in the morning.</p>
+            <div class="cta"><a class="btn btn-primary" href="tel:+17862980758">Call 786-298-0758</a><a class="btn btn-ghost" href="sms:+17862980758?&amp;body=FLOOR">Text FLOOR</a></div>
+          </div>
+          <figure class="mn-hero-img"><picture><source type="image/avif" srcset="img/w/nights-hero-400.avif 400w, img/w/nights-hero-800.avif 800w, img/w/nights-hero-1600.avif 1600w" sizes="(min-width: 900px) 520px, calc(100vw - 2rem)"><img src="img/w/nights-hero-800.webp" srcset="img/w/nights-hero-400.webp 400w, img/w/nights-hero-800.webp 800w, img/w/nights-hero-1600.webp 1600w" sizes="(min-width: 900px) 520px, calc(100vw - 2rem)" width="2053" height="2738" loading="lazy" decoding="async" alt="The finished silver-gray flake floor in the Meineke service bay on Route 46, between red and blue lift posts."></picture></figure>
+        </div>
+        <ol class="strip" aria-label="Six nights and the days between them">
+          <li><b>1</b><span>Read</span></li><li class="gap">+6d</li><li><b>2</b><span>Oil</span></li><li class="gap">+3d</li><li><b>3</b><span>Grind</span></li><li class="gap">+6d</li><li><b>4</b><span>Clean</span></li><li class="gap">+2d</li><li><b>5</b><span>Done</span></li><li class="gap">+1d</li><li><b>6</b><span>Flake</span></li>
+        </ol>
+        <p class="intro">The heavy work ran after the shop closed and wrapped before it opened again. Between nights, the oil ingester sat on the floor and did its chemical work, so the bay was ready when the next night started.</p>
+        <div class="nights">
+        <article class="night" id="night-1">
+          <div class="night-text"><span class="num" aria-hidden="true">1</span>
+            <p class="label night-label">Night 1 · 2022</p>
+            <p class="night-cap">Read the floor. A test grind to see what forty years left behind.</p></div>
+          <div class="night-media"><figure class="night-fig"><picture><source type="image/avif" srcset="img/w/nights-01a-400.avif 400w, img/w/nights-01a-800.avif 800w, img/w/nights-01a-1600.avif 1600w" sizes="(min-width: 900px) 600px, calc(100vw - 2rem)"><img src="img/w/nights-01a-800.webp" srcset="img/w/nights-01a-400.webp 400w, img/w/nights-01a-800.webp 800w, img/w/nights-01a-1600.webp 1600w" sizes="(min-width: 900px) 600px, calc(100vw - 2rem)" width="3024" height="4032" loading="lazy" decoding="async" alt="Before: a narrow aisle in the Meineke shop on Route 46, oil-stained concrete between parts shelves."></picture></figure></div>
+        </article>
+        <article class="night" id="night-2">
+          <div class="night-text"><span class="num" aria-hidden="true">2</span>
+            <p class="label night-label">Night 2 · 2022</p>
+            <p class="night-cap">The test said oil. The Ameripolish Oil Ingester goes down.</p></div>
+          <div class="night-media"><figure class="night-fig"><picture><source type="image/avif" srcset="img/w/nights-02a-400.avif 400w, img/w/nights-02a-800.avif 800w, img/w/nights-02a-1600.avif 1600w" sizes="(min-width: 900px) 600px, calc(100vw - 2rem)"><img src="img/w/nights-02a-800.webp" srcset="img/w/nights-02a-400.webp 400w, img/w/nights-02a-800.webp 800w, img/w/nights-02a-1600.webp 1600w" sizes="(min-width: 900px) 600px, calc(100vw - 2rem)" width="3024" height="4032" loading="lazy" decoding="async" alt="Before: dark, oil-soaked concrete in the service bay."></picture></figure><div class="extras"><figure><picture><img src="img/w/nights-02b-800.webp" srcset="img/w/nights-02b-400.webp 400w, img/w/nights-02b-800.webp 800w, img/w/nights-02b-1600.webp 1600w" sizes="(min-width: 900px) 280px, calc(50vw - 1.5rem)" width="3024" height="4032" loading="lazy" decoding="async" alt="Before: the service bay floor, gray and stained, with a shop light reflected."></picture></figure></div></div>
+        </article>
+        <article class="night" id="night-3">
+          <div class="night-text"><span class="num" aria-hidden="true">3</span>
+            <p class="label night-label">Night 3 · 2022</p>
+            <p class="night-cap">First grind after close. Ingester back on the worst spots.</p></div>
+          <div class="night-media"><figure class="night-fig"><picture><source type="image/avif" srcset="img/w/nights-03a-400.avif 400w, img/w/nights-03a-800.avif 800w, img/w/nights-03a-1600.avif 1600w" sizes="(min-width: 900px) 600px, calc(100vw - 2rem)"><img src="img/w/nights-03a-800.webp" srcset="img/w/nights-03a-400.webp 400w, img/w/nights-03a-800.webp 800w, img/w/nights-03a-1600.webp 1600w" sizes="(min-width: 900px) 600px, calc(100vw - 2rem)" width="3024" height="4032" loading="lazy" decoding="async" alt="A walk-behind grinder on the slab, a patch of freshly ground concrete around it."></picture></figure><div class="extras"><figure><picture><source type="image/avif" srcset="img/w/nights-03b-400.avif 400w, img/w/nights-03b-800.avif 800w, img/w/nights-03b-1600.avif 1600w" sizes="(min-width: 900px) 280px, calc(50vw - 1.5rem)"><img src="img/w/nights-03b-800.webp" srcset="img/w/nights-03b-400.webp 400w, img/w/nights-03b-800.webp 800w, img/w/nights-03b-1600.webp 1600w" sizes="(min-width: 900px) 280px, calc(50vw - 1.5rem)" width="4032" height="3024" loading="lazy" decoding="async" alt="Grinder, vacuum hose and equipment on the slab."></picture></figure><figure><picture><source type="image/avif" srcset="img/w/nights-03c-400.avif 400w, img/w/nights-03c-800.avif 800w, img/w/nights-03c-1600.avif 1600w" sizes="(min-width: 900px) 280px, calc(50vw - 1.5rem)"><img src="img/w/nights-03c-800.webp" srcset="img/w/nights-03c-400.webp 400w, img/w/nights-03c-800.webp 800w, img/w/nights-03c-1600.webp 1600w" sizes="(min-width: 900px) 280px, calc(50vw - 1.5rem)" width="3024" height="4032" loading="lazy" decoding="async" alt="Alignment rack and the prepped slab."></picture></figure><figure><picture><img src="img/w/nights-03d-800.webp" srcset="img/w/nights-03d-400.webp 400w, img/w/nights-03d-800.webp 800w, img/w/nights-03d-1600.webp 1600w" sizes="(min-width: 900px) 280px, calc(50vw - 1.5rem)" width="2975" height="3967" loading="lazy" decoding="async" alt="The service bay floor, ground and ready."></picture></figure><figure><picture><source type="image/avif" srcset="img/w/nights-03e-sign-400.avif 400w, img/w/nights-03e-sign-800.avif 800w, img/w/nights-03e-sign-1600.avif 1600w" sizes="(min-width: 900px) 280px, calc(50vw - 1.5rem)"><img src="img/w/nights-03e-sign-800.webp" srcset="img/w/nights-03e-sign-400.webp 400w, img/w/nights-03e-sign-800.webp 800w, img/w/nights-03e-sign-1600.webp 1600w" sizes="(min-width: 900px) 280px, calc(50vw - 1.5rem)" width="4032" height="3024" loading="lazy" decoding="async" alt="The Meineke Car Care Center sign over the shop bays on Route 46, at night."></picture></figure></div></div>
+        </article>
+        <article class="night" id="night-4">
+          <div class="night-text"><span class="num" aria-hidden="true">4</span>
+            <p class="label night-label">Night 4 · 2022</p>
+            <p class="night-cap">The biggest battle. Grind to clean concrete for a tenacious bond.</p></div>
+          <div class="night-media"><button type="button" class="vid" data-video="img/v/nights-04-grind-720.mp4" data-poster="img/v/nights-04-grind-poster-720.webp" data-title="Night 4 · 2022" data-label="The biggest battle. Grind to clean concrete for a tenacious bond." aria-label="Play the Night 4 clip, muted"><img src="img/v/nights-04-grind-poster-720.webp" width="720" height="1165" loading="lazy" decoding="async" alt="A grinder on the slab with the vacuum hose trailing, still from job video."><span class="badge">Loop</span></button></div>
+        </article>
+        <article class="night" id="night-5">
+          <div class="night-text"><span class="num" aria-hidden="true">5</span>
+            <p class="label night-label">Night 5 · 2022</p>
+            <p class="night-cap">The bay comes back finished, ready for the morning.</p></div>
+          <div class="night-media"><figure class="night-fig"><picture><source type="image/avif" srcset="img/w/nights-05a-400.avif 400w, img/w/nights-05a-800.avif 800w, img/w/nights-05a-1600.avif 1600w" sizes="(min-width: 900px) 600px, calc(100vw - 2rem)"><img src="img/w/nights-05a-800.webp" srcset="img/w/nights-05a-400.webp 400w, img/w/nights-05a-800.webp 800w, img/w/nights-05a-1600.webp 1600w" sizes="(min-width: 900px) 600px, calc(100vw - 2rem)" width="2172" height="2897" loading="lazy" decoding="async" alt="The finished silver-gray flake floor between the lift posts and a black pole."></picture></figure><div class="extras"><figure><picture><source type="image/avif" srcset="img/w/nights-05b-400.avif 400w, img/w/nights-05b-800.avif 800w, img/w/nights-05b-1600.avif 1600w" sizes="(min-width: 900px) 280px, calc(50vw - 1.5rem)"><img src="img/w/nights-05b-800.webp" srcset="img/w/nights-05b-400.webp 400w, img/w/nights-05b-800.webp 800w, img/w/nights-05b-1600.webp 1600w" sizes="(min-width: 900px) 280px, calc(50vw - 1.5rem)" width="2570" height="4032" loading="lazy" decoding="async" alt="Mixing buckets and a paddle mixer set out on the floor."></picture></figure></div></div>
+        </article>
+        <article class="night" id="night-6">
+          <div class="night-text"><span class="num" aria-hidden="true">6</span>
+            <p class="label night-label">Night 6 · 2022</p>
+            <p class="night-cap">Flake down, plated. The shop opens on time.</p></div>
+          <div class="night-media"><figure class="night-fig"><picture><source type="image/avif" srcset="img/w/nights-06a-400.avif 400w, img/w/nights-06a-800.avif 800w, img/w/nights-06a-1600.avif 1600w" sizes="(min-width: 900px) 600px, calc(100vw - 2rem)"><img src="img/w/nights-06a-800.webp" srcset="img/w/nights-06a-400.webp 400w, img/w/nights-06a-800.webp 800w, img/w/nights-06a-1600.webp 1600w" sizes="(min-width: 900px) 600px, calc(100vw - 2rem)" width="2004" height="2672" loading="lazy" decoding="async" alt="The finished silver-gray flake floor, shop bays in the background."></picture></figure><button type="button" class="btn btn-ghost play" data-video="img/v/nights-06-walk-720.mp4" data-poster="img/v/nights-06-walk-poster-720.webp" data-title="Night 6 · 2022" data-label="Flake down, plated. The shop opens on time.">Play the walk (8 s, muted)</button><div class="extras"><figure><picture><source type="image/avif" srcset="img/w/nights-06b-400.avif 400w, img/w/nights-06b-800.avif 800w, img/w/nights-06b-1600.avif 1600w" sizes="(min-width: 900px) 280px, calc(50vw - 1.5rem)"><img src="img/w/nights-06b-800.webp" srcset="img/w/nights-06b-400.webp 400w, img/w/nights-06b-800.webp 800w, img/w/nights-06b-1600.webp 1600w" sizes="(min-width: 900px) 280px, calc(50vw - 1.5rem)" width="2208" height="2944" loading="lazy" decoding="async" alt="The finished flake floor between the lift posts."></picture></figure><figure><picture><source type="image/avif" srcset="img/w/nights-06c-400.avif 400w, img/w/nights-06c-800.avif 800w, img/w/nights-06c-1600.avif 1600w" sizes="(min-width: 900px) 280px, calc(50vw - 1.5rem)"><img src="img/w/nights-06c-800.webp" srcset="img/w/nights-06c-400.webp 400w, img/w/nights-06c-800.webp 800w, img/w/nights-06c-1600.webp 1600w" sizes="(min-width: 900px) 280px, calc(50vw - 1.5rem)" width="2208" height="2944" loading="lazy" decoding="async" alt="The finished flake floor from a low angle."></picture></figure></div></div>
+        </article>
+        </div>
+        <div class="cta mn-cta">
+          <a class="btn btn-primary" href="tel:+17862980758">Call or text 786-298-0758</a>
+          <a class="btn btn-ghost" href="#work">Back to the wall</a>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site">
     <div class="wrap">
       <a class="footer-brand brand" href="#top">
-        <img class="brand-logo" src="img/logo-header-2x.png" srcset="img/logo-header.webp 259w, img/logo-header-2x.webp 518w" sizes="160px" width="259" height="56" alt="Epoxy561">
+        <img class="brand-logo" src="img/lockup-epoxy561.svg" width="809" height="228" alt="Epoxy561" loading="lazy">
       </a>
       <div>A Ring Man Marketing property.</div>
       <div><a href="tel:+17862980758">786-298-0758</a> · <a href="sms:+17862980758?&amp;body=FLOOR">Text FLOOR</a></div>
@@ -816,6 +450,111 @@
         }
       });
     })();
+  </script>
+  <dialog id="viewer" aria-labelledby="viewer-title">
+    <div class="v-head"><h2 id="viewer-title"></h2><button type="button" class="v-close" aria-label="Close">&times;</button></div>
+    <div class="v-body" id="viewer-body"></div>
+  </dialog>
+  <script type="application/json" id="jobs-manifest">{"version":"stage-v3.8-2026-12-12","jobs":{"copper-2018":{"wall":1,"chip":"Dec 2018","cover":"wall-01-copper","cap":"Copper-bronze metallic, December 2018.","alt":"Copper-bronze metallic epoxy floor in an empty room with a wood-plank accent wall.","pair":{"before":["job01-before","The same room before the pour: bare concrete slab and white walls."],"after":["wall-01-copper","The finished copper-bronze metallic floor."],"cap":"Copper room, December 2018."},"shots":[["job01-angle","Copper metallic floor from the doorway, light fixtures reflected in the gloss."],["job01-detail","Close view of the copper and tan metallic swirl in the cured floor."]]},"blue-2019":{"wall":2,"chip":"Jan 2019","cover":"wall-02-blue","cap":"Solid royal blue, January 2019.","alt":"Solid royal blue high-gloss epoxy floor in a small room.","shots":[["job02-base","The room before the blue: bare concrete slab below a gray wall band."],["job02-corner","Corner of the finished solid blue floor at the door frame."]]},"flake-2022":{"wall":3,"chip":"2022","cover":"wall-03-flake","link":"#meineke-nights","cap":"Meineke, Route 46. Silver flake service bay, 2022. Six nights.","alt":"Silver-gray vinyl flake floor in the Meineke service bay on Route 46 in Ledgewood, with red and blue lift posts."},"redgold-2018":{"wall":4,"chip":"Dec 2018","cover":"wall-04-redgold","cap":"Red and gold metallic garage, December 2018.","alt":"Red, gold and black metallic epoxy garage floor with a red cove edge.","pair":{"before":["job04-pour","The same garage about ninety minutes earlier: wet red-orange base coat, buckets in the foreground."],"after":["wall-04-redgold","The finished red, gold and black metallic garage floor."],"cap":"Red and gold garage, December 2018."}},"marble-2025":{"wall":5,"chip":"Mar 2025","cover":"wall-05-marble","cap":"Gray and white marble metallic garage, March 2025.","alt":"Gray, white and black marble-look metallic epoxy garage floor in daylight.","pair":{"before":["job05-before-crop2","The garage slab before: stained concrete beside the roll-up door (floor-only crop)."],"after":["wall-05-marble","The finished gray and white marble-look metallic floor."],"cap":"Garage, March 2025."},"shots":[["job05-base","Light gray base coat across the garage, roll-up door in the back."],["job05-midpour","Mid-pour: gray metallic pulled across the light base coat beside a white stair."],["job05-detail","Close view of the finished gray and white metallic."]]},"blackgold-2025":{"wall":6,"chip":"Jul 2025","cover":"wall-06-blackgold","cap":"Black and gold metallic, July 2025.","alt":"Black, gold and amber metallic epoxy floor in a windowed room.","pair":{"before":["job06-before-crop2","The bare concrete slab before the pour, beneath raw drywall (floor-only crop)."],"after":["wall-06-blackgold","The finished black and gold metallic floor."],"cap":null},"shots":[["job06-pour","Wet coat going down by a patio door."]]},"silver-2020":{"wall":7,"chip":"May 2020","cover":"wall-07-silver","cap":"Silver metallic warehouse, May 2020.","alt":"Silver and white metallic epoxy floor across a warehouse."},"breakroom-blue":{"wall":0,"chip":"","cover":"job08-room","cap":"Blue metallic, commercial break room, Palm Beach County.","alt":"Blue metallic epoxy floor looking down the length of a commercial break room, with a coffee station on the far wall.","shots":[["job08-sink","The same blue metallic floor beside a stainless utility sink."],["job08-close","Closer view of the same blue metallic floor."]],"video":{"src":"img/v/job08-walk-720.mp4","poster":"img/v/job08-walk-poster-720.webp","label":"Short walk of the finished break-room floor."}}},"img":{"job01-angle":{"w":4032,"h":3024,"ws":[400,800,1600],"avif":false},"job01-before":{"w":4032,"h":3024,"ws":[400,800,1600],"avif":false},"job01-detail":{"w":4032,"h":3024,"ws":[400,800,1600],"avif":true},"job02-base":{"w":3024,"h":4032,"ws":[400,800,1600],"avif":false},"job02-corner":{"w":4032,"h":3024,"ws":[400,800,1600],"avif":false},"job04-pour":{"w":4032,"h":3024,"ws":[400,800,1600],"avif":true},"job05-base":{"w":4080,"h":3060,"ws":[400,800,1600],"avif":true},"job05-before-crop2":{"w":2556,"h":1628,"ws":[400,800,1600],"avif":true},"job05-detail":{"w":3060,"h":4080,"ws":[400,800,1600],"avif":false},"job05-midpour":{"w":3060,"h":4080,"ws":[400,800,1600],"avif":false},"job06-before-crop2":{"w":2556,"h":1336,"ws":[400,800,1600],"avif":false},"job06-pour":{"w":3060,"h":4080,"ws":[400,800,1600],"avif":true},"job08-close":{"w":1080,"h":1767,"ws":[400,800,1080],"avif":false},"job08-room":{"w":720,"h":1280,"ws":[400,720],"avif":true},"job08-sink":{"w":720,"h":1280,"ws":[400,720],"avif":true},"wall-01-copper":{"w":3024,"h":4032,"ws":[400,800,1600],"avif":false},"wall-02-blue":{"w":2268,"h":3024,"ws":[400,800,1600],"avif":false},"wall-03-flake":{"w":2031,"h":2708,"ws":[400,800,1600],"avif":true},"wall-04-redgold":{"w":2268,"h":3024,"ws":[400,800,1600],"avif":true},"wall-05-marble":{"w":1068,"h":1424,"ws":[400,800,1068],"avif":true},"wall-06-blackgold":{"w":3060,"h":4080,"ws":[400,800,1600],"avif":false},"wall-07-silver":{"w":2340,"h":3120,"ws":[400,800,1600],"avif":false}}}</script>
+  <script>
+    (function () {
+      var M;
+      try { M = JSON.parse(document.getElementById("jobs-manifest").textContent); } catch (e) { return; }
+      var IMG = M.img, JOBS = M.jobs, BATCH = 24;
+      var dlg = document.getElementById("viewer"), vb = document.getElementById("viewer-body"), vt = document.getElementById("viewer-title");
+      function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+      function pic(name, alt, sizes, cls) {
+        var m = IMG[name]; if (!m) return "";
+        var ss = function (ext) { return m.ws.map(function (w) { return "img/w/" + name + "-" + w + "." + ext + " " + w + "w"; }).join(", "); };
+        var mid = m.ws.filter(function (w) { return w <= 800; }).pop();
+        return "<picture>" + (m.avif ? '<source type="image/avif" srcset="' + ss("avif") + '" sizes="' + sizes + '">' : "") +
+          '<img' + (cls ? ' class="' + cls + '"' : "") + ' src="img/w/' + name + "-" + mid + '.webp" srcset="' + ss("webp") + '" sizes="' + sizes +
+          '" width="' + m.w + '" height="' + m.h + '" loading="lazy" decoding="async" alt="' + esc(alt) + '"></picture>';
+      }
+      function slider(b, a, sizes) {
+        return '<div class="ba" style="--pos:50%"><div class="ba-img ba-before">' + pic(b[0], b[1], sizes) + '</div><div class="ba-img ba-after">' +
+          pic(a[0], a[1], sizes) + '</div><span class="ba-tag ba-tag-b">Before</span><span class="ba-tag ba-tag-a">After</span>' +
+          '<span class="ba-handle" aria-hidden="true"></span><input class="ba-range" type="range" min="0" max="100" value="50" aria-label="Drag to compare before and after"></div>';
+      }
+      document.addEventListener("input", function (e) {
+        if (e.target.classList && e.target.classList.contains("ba-range")) e.target.parentNode.style.setProperty("--pos", e.target.value + "%");
+      });
+      document.addEventListener("keydown", function (e) {
+        var t = e.target; if (!t.classList || !t.classList.contains("ba-range")) return;
+        if (e.key === "ArrowLeft" || e.key === "ArrowRight") { e.preventDefault(); var v = Math.max(0, Math.min(100, +t.value + (e.key === "ArrowLeft" ? -5 : 5))); t.value = v; t.parentNode.style.setProperty("--pos", v + "%"); }
+      });
+      var SZ = "(min-width: 900px) 58rem, 100vw";
+      function videoHTML(v) {
+        return '<video controls muted playsinline loop preload="none" poster="' + v.poster + '" width="720" height="1280"><source src="' + v.src +
+          '" type="video/mp4"></video><p class="v-note">' + esc(v.label || "") + "</p>";
+      }
+      function show(title, html, hash) {
+        vt.textContent = title; vb.innerHTML = html;
+        if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
+        if (hash && history.replaceState) history.replaceState(null, "", hash);
+      }
+      function openJob(key) {
+        var j = JOBS[key]; if (!j) return;
+        if (j.link) { location.hash = j.link; return; }
+        var h = "";
+        if (j.pair) {
+          h += slider(j.pair.before, j.pair.after, "(min-width: 900px) 40rem, 100vw");
+          if (j.pair.cap) h += '<p class="v-note">' + esc(j.pair.cap) + "</p>";
+        } else h += "<figure>" + pic(j.cover, j.alt, SZ) + "</figure>";
+        (j.shots || []).forEach(function (s) { h += "<figure>" + pic(s[0], s[1], SZ) + "</figure>"; });
+        if (j.video) h += videoHTML(j.video);
+        h += '<p class="v-note">' + esc(j.cap || "") + "</p>";
+        show((j.cap || "").split(".")[0], h, "#job-" + key);
+      }
+      function closeV() {
+        var v = vb.querySelector("video"); if (v) v.pause();
+        if (dlg.close && dlg.open) dlg.close(); else dlg.removeAttribute("open");
+      }
+      dlg.addEventListener("close", function () {
+        vb.innerHTML = "";
+        if (/^#job-/.test(location.hash) && history.replaceState) history.replaceState(null, "", location.pathname + location.search + "#work");
+      });
+      dlg.querySelector(".v-close").addEventListener("click", closeV);
+      dlg.addEventListener("click", function (e) { if (e.target === dlg) closeV(); });
+      document.addEventListener("click", function (e) {
+        var a = e.target.closest && e.target.closest("a[data-job]");
+        if (a && !a.hasAttribute("data-link")) { e.preventDefault(); openJob(a.getAttribute("data-job")); return; }
+        var p = e.target.closest && e.target.closest("button.play, button.vid");
+        if (p) show(p.getAttribute("data-title"), videoHTML({ src: p.getAttribute("data-video"), poster: p.getAttribute("data-poster"), label: p.getAttribute("data-label") || "" }));
+      });
+      // "More work": non-wall jobs from the manifest, rendered in batches of 24
+      var rest = Object.keys(JOBS).filter(function (k) { return !JOBS[k].wall; }), shown = 0;
+      var grid = document.getElementById("job-grid"), more = document.getElementById("more-btn");
+      function batch() {
+        var h = "";
+        rest.slice(shown, shown + BATCH).forEach(function (k) {
+          var j = JOBS[k];
+          h += '<li class="tile"><a class="tap" href="#job-' + k + '" data-job="' + k + '"><span class="ph">' + pic(j.cover, j.alt, "(min-width: 900px) 280px, calc(50vw - 1.5rem)") +
+            '</span><span class="figcap"><span class="cap">' + esc(j.cap || j.seed || "") + '</span></span></a></li>';
+        });
+        grid.insertAdjacentHTML("beforeend", h); shown += BATCH;
+        more.hidden = shown >= rest.length;
+        if (!rest.length) document.getElementById("more-work").hidden = true;
+      }
+      more.addEventListener("click", batch); batch();
+      // routing: #meineke-nights (CSS :target does the work; class is a fallback), #job-<key> deep links
+      function route() {
+        var h = location.hash;
+        document.body.classList.toggle("mn-on", h === "#meineke-nights" || /^#night-/.test(h));
+        if (/^#job-/.test(h) && !(dlg.open)) openJob(h.slice(5));
+      }
+      window.addEventListener("hashchange", route); route();
+    })();
+// Newsreader (captions only) is not first-screen: register it after load, when the browser is idle.
+window.addEventListener("load", function () {
+  var go = function () {
+    var s = document.createElement("style");
+    s.textContent = '@font-face{font-family:Newsreader;src:url(fonts/Newsreader-Italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}';
+    document.head.appendChild(s);
+  };
+  if ("requestIdleCallback" in window) requestIdleCallback(go, { timeout: 2500 }); else setTimeout(go, 400);
+});
+
   </script>
 </body>
 </html>
